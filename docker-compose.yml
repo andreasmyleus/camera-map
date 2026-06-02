@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: aland
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/aland
+      REDIS_URL: redis://redis:6379/0
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+
+  worker:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["uv", "run", "arq", "app.worker.WorkerSettings"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/aland
+      REDIS_URL: redis://redis:6379/0
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+
+  frontend:
+    build: { context: ./frontend }
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  dbdata:
