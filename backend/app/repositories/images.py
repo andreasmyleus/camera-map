@@ -19,6 +19,8 @@ def insert_image(
     captured_at: datetime | None = None,
     width: int | None = None,
     height: int | None = None,
+    preview_path: str | None = None,
+    tiles_prefix: str | None = None,
 ) -> uuid.UUID:
     image_id = uuid.uuid4()
     session.execute(
@@ -26,12 +28,13 @@ def insert_image(
             """
             insert into images (
                 id, sequence_id, seq_index, geom, heading,
-                altitude, captured_at, width, height
+                altitude, captured_at, width, height, preview_path, tiles_prefix
             )
             values (
                 :id, :sequence_id, :seq_index,
                 ST_SetSRID(ST_MakePoint(:lon, :lat), 4326)::geography,
-                :heading, :altitude, :captured_at, :width, :height
+                :heading, :altitude, :captured_at, :width, :height,
+                :preview_path, :tiles_prefix
             )
             """
         ),
@@ -46,6 +49,8 @@ def insert_image(
             "captured_at": captured_at,
             "width": width,
             "height": height,
+            "preview_path": preview_path,
+            "tiles_prefix": tiles_prefix,
         },
     )
     return image_id

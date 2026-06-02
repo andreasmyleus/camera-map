@@ -82,6 +82,27 @@ def _download_raw(storage: ObjectStorage, capture_id: str, kind: str) -> str:
     return path
 
 
+def _build_preview(masked: bytes, *, max_width: int = 2048) -> bytes:
+    """Downscale a masked JPEG to a preview no wider than max_width.
+
+    Returns the original bytes unchanged when the image is already narrow enough.
+    """
+    import io
+
+    from PIL import Image
+
+    with Image.open(io.BytesIO(masked)) as img:
+        if img.width <= max_width:
+            return masked
+        height = round(img.height * max_width / img.width)
+        preview = img.resize((max_width, height), Image.LANCZOS)
+        if preview.mode != "RGB":
+            preview = preview.convert("RGB")
+        buf = io.BytesIO()
+        preview.save(buf, format="JPEG", quality=85)
+        return buf.getvalue()
+
+
 async def on_startup(ctx: dict) -> None:
     # LocalStorage for now; swap for SupabaseStorage in production.
     storage = LocalStorage(
@@ -145,23 +166,34 @@ async def process_capture(ctx: dict, capture_id: str) -> None:
                 extract_frame_at(video_path, plan.timestamp_s, local)
                 with open(local, "rb") as fh:
                     masked = anonymizer.anonymize(fh.read())
-                key = f"captures/{capture_id}/{i}.jpg"
-                url = storage.put(key, masked, content_type="image/jpeg")
                 from PIL import Image
 
                 with Image.open(local) as img:
                     width, height = img.size
+                # One directory per image. The full-resolution masked image and a
+                # downscaled preview live side by side. A tiled full-resolution
+                # pyramid could be added under this same prefix as a future
+                # enhancement (needs MapillaryJS tiled-image plumbing).
+                prefix = f"captures/{capture_id}/{i}/"
+                full_url = storage.put(
+                    f"{prefix}full.jpg", masked, content_type="image/jpeg"
+                )
+                preview = _build_preview(masked)
+                preview_url = storage.put(
+                    f"{prefix}preview.jpg", preview, content_type="image/jpeg"
+                )
                 image_id = insert_image(
                     session, sequence_id=sequence_id, seq_index=i,
                     lon=plan.lon, lat=plan.lat, heading=plan.heading,
                     altitude=plan.altitude, captured_at=plan.captured_at,
                     width=width, height=height,
+                    preview_path=preview_url, tiles_prefix=prefix,
                 )
                 session.execute(
                     text(
                         "update images set masked_path = :p, is_masked = true where id = :id"
                     ),
-                    {"p": url, "id": image_id},
+                    {"p": full_url, "id": image_id},
                 )
                 # Cross-drive spatial edges: connect to nearby images from other
                 # sequences (intersections between different drives).

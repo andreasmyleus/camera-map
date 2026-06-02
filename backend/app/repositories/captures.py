@@ -4,8 +4,15 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 
-def create_capture(session: Session, *, camera: str | None, raw_object_path: str) -> uuid.UUID:
-    capture_id = uuid.uuid4()
+def create_capture(
+    session: Session,
+    *,
+    camera: str | None,
+    raw_object_path: str,
+    capture_id: uuid.UUID | None = None,
+) -> uuid.UUID:
+    if capture_id is None:
+        capture_id = uuid.uuid4()
     session.execute(
         text(
             "insert into captures (id, camera, raw_object_path, status) "

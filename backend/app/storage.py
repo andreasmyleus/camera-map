@@ -45,3 +45,12 @@ class SupabaseStorage:
 
     def url(self, key: str) -> str:
         return f"{self._base}/{key}"
+
+
+def get_storage() -> ObjectStorage:
+    """Build the default object storage from settings (LocalStorage for now)."""
+    from app.config import settings
+
+    return LocalStorage(
+        base_dir=Path(settings.storage_base_dir), base_url=settings.media_base_url
+    )

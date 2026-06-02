@@ -10,7 +10,8 @@ const api: ApiImageDetail = {
   compass_angle: 90,
   width: 5760,
   height: 2880,
-  thumb_url: 'http://localhost:8000/media/captures/x/0.jpg',
+  thumb_url: 'http://localhost:8000/media/captures/x/0/full.jpg',
+  preview_url: 'http://localhost:8000/media/captures/x/0/preview.jpg',
   neighbors: ['img-2'],
 }
 

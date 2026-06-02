@@ -1,4 +1,35 @@
+# --- Python / backend ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Node / Nuxt frontend ---
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+*.tsbuildinfo
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Runtime data (locally stored imagery, ML weights) ---
+media/
+models/
+
+# --- Tooling / brainstorm / browser artifacts ---
 .superpowers/
 .playwright-mcp/
 mapillary-app.png
-media/
+
+# --- OS ---
+.DS_Store
+Thumbs.db

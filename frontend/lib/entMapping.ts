@@ -10,6 +10,7 @@ export interface ApiImageDetail {
   width: number | null
   height: number | null
   thumb_url: string | null
+  preview_url: string | null
   neighbors: string[]
 }
 

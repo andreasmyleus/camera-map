@@ -1,6 +1,6 @@
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -17,12 +17,17 @@ class ImageCore(BaseModel):
     lat: float
 
 
+class ImageReport(BaseModel):
+    reason: str | None = None
+
+
 class ImageDetail(ImageCore):
     altitude: float | None
     compass_angle: float | None
     width: int | None
     height: int | None
     thumb_url: str | None
+    preview_url: str | None
     neighbors: list[str]
 
 
@@ -63,7 +68,7 @@ def image_detail(image_id: str, session: Session = Depends(get_session)) -> Imag
             """
             select id::text, sequence_id::text,
                    ST_X(geom::geometry) as lng, ST_Y(geom::geometry) as lat,
-                   altitude, heading, width, height, masked_path
+                   altitude, heading, width, height, masked_path, preview_path
             from images where id = :id
             """
         ),
@@ -79,8 +84,27 @@ def image_detail(image_id: str, session: Session = Depends(get_session)) -> Imag
         id=row[0], sequence_id=row[1], lng=row.lng, lat=row.lat,
         altitude=row.altitude, compass_angle=row.heading,
         width=row.width, height=row.height, thumb_url=row.masked_path,
+        preview_url=row.preview_path,
         neighbors=list(neighbors),
     )
+
+
+@router.post("/images/{image_id}/report", status_code=status.HTTP_202_ACCEPTED)
+def report_image(
+    image_id: str,
+    report: ImageReport,
+    session: Session = Depends(get_session),
+) -> dict[str, str]:
+    try:
+        iid = uuid.UUID(image_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="invalid image id") from exc
+    session.execute(
+        text("insert into image_reports (image_id, reason) values (:id, :reason)"),
+        {"id": iid, "reason": report.reason},
+    )
+    session.commit()
+    return {"status": "received"}
 
 
 @router.get("/sequences/{sequence_id}")
