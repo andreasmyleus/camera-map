@@ -26,27 +26,30 @@ Sedan [http://localhost:8080](http://localhost:8080). `file://` fungerar inte ef
 
 ## Resultat 2026-08-13
 
-**43 punkter** efter sökning i officiella API:er, operatörers webbplatser, nyheter, webcam-kataloger och OpenStreetMap.
+**44 punkter** efter sökning i officiella API:er, operatörers webbplatser, nyheter, webcam-kataloger och OpenStreetMap.
 
 Det är **inte** en komplett förteckning. Polisens gatukameror, de flesta kommunala verksamhetskameror och elva av landskapets femton väglagskameror saknar publicerade koordinater.
 
-### Publika bilder (11 platser)
+### Publika bilder (12 platser)
+
+Kartan öppnas med filtret **Endast publik bild**. Klicka en markör för att se stillbilden i popupen.
 
 Dessa har en stillbild eller liveström som vem som helst kan öppna:
 
-| Namn | Kommun | Operatör | Länk |
-| --- | --- | --- | --- |
-| Fintraffic väderkamera Eckerö (Överby), 3 vinklar | Eckerö | Fintraffic | [Liikennetilanne](https://www.liikennetilanne.fi/sv/kelikamerat/Ahvenanmaa/Eckero/tie-99999/Aland_Eckero) |
-| Högskolan på Åland, Västra hamnen | Mariehamn | Högskolan på Åland | [ha.ax](https://www.ha.ax/om-hogskolan/webbkamera/) |
-| Mariehamns hamn | Mariehamn | Mariehamns Hamn Ab | [mariehamnshamn.ax](https://mariehamnshamn.ax/webbkamera/) |
-| ÅSS Marina | Mariehamn | Åländska Segelsällskapet | [segel.ax](https://segel.ax/https-content-meteobridge-com-cam-390eafc609cd4cd8654570a6e4cbe73a-camplus-jpg/) |
-| Kalders dammlucka | Jomala | Ålands Vatten | [vatten.ax](https://www.vatten.ax/vattentakter-och-vattenskydd/vattennivaer/webbkameror) |
-| Dalkarby vattenverk | Jomala | Ålands Vatten | [vatten.ax](https://www.vatten.ax/vattentakter-och-vattenskydd/vattennivaer/webbkameror) |
-| Lilla Båtskär, gruvtornet | Lemland | Ålcom / Leovind | [batskar.alcom.ax](https://batskar.alcom.ax/) |
-| Enäs väderkamera | Kumlinge | Enäs | [home.aland.net/enas](http://home.aland.net/enas/vaderkamera.html) |
-| Sottunga, Galejvikarna | Sottunga | Windy-bidragsgivare | [Windy](https://www.windy.com/webcams/1600236268) |
-| Steel FM studiokameror (inomhus) | Jomala | Steel FM | [WorldCam](https://worldcam.eu/webcams/europe/finland/32000-aland-islands-jomala-steel-fm-radio) |
-| Fiskräknare, Apalängens våtmark (undervatten) | Mariehamn | Mariehamns stad / TiVA | [Fiskdata](https://fiskdata.se/raknare/live/live.php?locationId=276) |
+| Namn | Kommun | Operatör | Länk | Status 2026-08-13 |
+| --- | --- | --- | --- | --- |
+| Fintraffic väderkamera Eckerö (Överby), 3 vinklar | Eckerö | Fintraffic | [Liikennetilanne](https://www.liikennetilanne.fi/sv/kelikamerat/Ahvenanmaa/Eckero/tie-99999/Aland_Eckero) | Live JPEG |
+| Högskolan på Åland, Västra hamnen | Mariehamn | Högskolan på Åland | [ha.ax](https://www.ha.ax/om-hogskolan/webbkamera/) | Live snapshot |
+| Mariehamns hamn | Mariehamn | Mariehamns Hamn Ab | [mariehamnshamn.ax](https://mariehamnshamn.ax/webbkamera/) | HLS-ström, ingen separat JPEG |
+| ÅSS Marina | Mariehamn | Åländska Segelsällskapet | [segel.ax](https://segel.ax/https-content-meteobridge-com-cam-390eafc609cd4cd8654570a6e4cbe73a-camplus-jpg/) | Live JPEG |
+| Kalders dammlucka | Jomala | Ålands Vatten | [vatten.ax](https://www.vatten.ax/vattentakter-och-vattenskydd/vattennivaer/webbkameror) | Live JPEG |
+| Dalkarby vattenverk | Jomala | Ålands Vatten | [vatten.ax](https://www.vatten.ax/vattentakter-och-vattenskydd/vattennivaer/webbkameror) | Live JPEG |
+| Lilla Båtskär, gruvtornet | Lemland | Ålcom / Leovind | [batskar.alcom.ax](https://batskar.alcom.ax/) | JPEG, last-modified 2024-09-27 |
+| Enäs väderkamera | Kumlinge | Enäs | [home.aland.net/enas](http://home.aland.net/enas/vaderkamera.html) | Live JPEG (~1 min) |
+| Lappo gästhamn | Brändö | Lappo på Åland | [lappo.ax/kamera](https://www.lappo.ax/kamera/) | JPEG, last-modified 2025-09-10 |
+| Sottunga, Galejvikarna | Sottunga | Windy-bidragsgivare | [Windy](https://www.windy.com/webcams/1600236268) | Live på Windy |
+| Steel FM studiokameror (inomhus) | Jomala | Steel FM | [WorldCam](https://worldcam.eu/webcams/europe/finland/32000-aland-islands-jomala-steel-fm-radio) | Listad, ingen JPEG hittad på startsidan |
+| Fiskräknare, Apalängens våtmark (undervatten) | Mariehamn | Mariehamns stad / TiVA | [Fiskdata](https://fiskdata.se/raknare/live/live.php?locationId=276) | Live video/klipp |
 
 Fintraffic har **en enda** väderkamera på Åland i sitt öppna API (`C02590`). Den är den enda kameran i hela Digitraffic-setet som ligger inom Ålands bounding box.
 
@@ -98,6 +101,6 @@ Det är **crowd-mapping**, inte en officiell förteckning, och täcker inte skä
 1. [Fintraffic Digitraffic weathercam API](https://tie.digitraffic.fi/api/weathercam/v1/stations) — CC BY 4.0
 2. [Liikennetilanne.fi Åland](https://www.liikennetilanne.fi/sv/kelikamerat/Ahvenanmaa)
 3. [OpenStreetMap Overpass](https://overpass-api.de/) — ODbL
-4. Operator pages linked above, plus [Ålcom Båtskär](https://batskar.alcom.ax/), [Enäs Kumlinge](http://home.aland.net/enas/vaderkamera.html), [Windy Sottunga](https://www.windy.com/webcams/1600236268), [Fiskdata Apalängen](https://fiskdata.se/raknare/live/live.php?locationId=276)
+4. Operator pages linked above, plus [Ålcom Båtskär](https://batskar.alcom.ax/), [Enäs Kumlinge](http://home.aland.net/enas/vaderkamera.html), [Windy Sottunga](https://www.windy.com/webcams/1600236268), [Fiskdata Apalängen](https://fiskdata.se/raknare/live/live.php?locationId=276), [Lappo kamera](https://www.lappo.ax/kamera/)
 5. Åland government and Mariehamn public documents linked above
 6. Webcam directories: WorldCam, SeeCam, meteoblue (Windy)

@@ -37,6 +37,12 @@
     .leaflet-popup-content { color: #122; min-width: 220px; }
     .leaflet-popup-content h3 { margin: 0 0 0.35rem; font-size: 1rem; }
     .leaflet-popup-content p { margin: 0.25rem 0; font-size: 0.9rem; }
+    .leaflet-popup-content img.cam-still {
+      width: 100%; max-height: 170px; object-fit: cover; border-radius: 6px;
+      margin: 0.35rem 0; background: #ddd;
+    }
+    .view-thumbs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin: 0.35rem 0; }
+    .view-thumbs img { width: 100%; height: 64px; object-fit: cover; border-radius: 4px; }
     .meta { color: #445; font-size: 0.8rem; }
     .badge { display: inline-block; padding: 0.1rem 0.4rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
     .badge.yes { background: #dcfce7; color: #166534; }
@@ -53,9 +59,10 @@
   <header>
     <div>
       <h1>Camera Map — Åland</h1>
-      <p>Publikt dokumenterade kameror, snapshot 2026-08-13. Inte en komplett förteckning.</p>
+      <p>Snapshot 2026-08-13. 12 kameror har publik stillbild eller ström. Inte en komplett förteckning.</p>
     </div>
     <form class="filters" id="filters">
+      <label><input type="checkbox" id="publicOnly" checked> Endast publik bild</label>
       <label><input type="checkbox" name="public_webcam" checked> <span class="dot webcam"></span> Webbkameror</label>
       <label><input type="checkbox" name="traffic_camera" checked> <span class="dot traffic"></span> Trafik/väder</label>
       <label><input type="checkbox" name="cctv" checked> <span class="dot cctv"></span> OSM-övervakning</label>
@@ -101,11 +108,25 @@
       });
     }
 
+    function cacheBust(url) {
+      if (!url) return url;
+      const sep = url.includes("?") ? "&" : "?";
+      return url + sep + "t=" + Date.now();
+    }
+
     function popupHtml(props) {
       const feed = props.public_feed
         ? '<span class="badge yes">Publik bild</span>'
         : '<span class="badge no">Ingen publik bild</span>';
-      const views = (props.views || [])
+      const views = props.views || [];
+      const thumbs = views.length
+        ? `<div class="view-thumbs">${views.map((v) =>
+            `<a href="${v.image_url}" target="_blank" rel="noopener"><img src="${cacheBust(v.image_url)}" alt="${v.name}"></a>`
+          ).join("")}</div>`
+        : (props.image_url
+          ? `<a href="${props.image_url}" target="_blank" rel="noopener"><img class="cam-still" src="${cacheBust(props.image_url)}" alt=""></a>`
+          : "");
+      const viewLinks = views
         .map((v) => `<li><a href="${v.image_url}" target="_blank" rel="noopener">${v.name}</a></li>`)
         .join("");
       const links = [
@@ -117,11 +138,28 @@
       return `
         <h3>${props.name}</h3>
         <p>${feed} ${LABELS[props.category] || props.category}</p>
+        ${thumbs}
         <p class="meta">${props.operator ? props.operator + " · " : ""}${props.municipality || ""} · ${props.location_precision || ""}</p>
         ${props.description ? `<p>${props.description}</p>` : ""}
-        ${views ? `<ul>${views}</ul>` : ""}
+        ${viewLinks ? `<ul>${viewLinks}</ul>` : ""}
         <p>${links}</p>
       `;
+    }
+
+    const markers = [];
+
+    function applyFilters() {
+      const publicOnly = document.getElementById("publicOnly").checked;
+      const enabled = {};
+      document.querySelectorAll("#filters input[name]").forEach((box) => {
+        enabled[box.name] = box.checked;
+      });
+      markers.forEach((m) => {
+        const show = enabled[m.category] && (!publicOnly || m.public_feed);
+        const group = layers[m.category];
+        if (show) group.addLayer(m.layer);
+        else group.removeLayer(m.layer);
+      });
     }
 
     fetch("data/aland-cameras.geojson")
@@ -134,10 +172,20 @@
           },
           onEachFeature(feature, layer) {
             layer.bindPopup(popupHtml(feature.properties), { maxWidth: 320 });
+            markers.push({
+              layer,
+              category: feature.properties.category,
+              public_feed: !!feature.properties.public_feed
+            });
             layers[feature.properties.category].addLayer(layer);
           }
         });
-        const pts = geojson.features.map((f) => [f.geometry.coordinates[1], f.geometry.coordinates[0]]);
+        applyFilters();
+        const visible = geojson.features.filter((f) => {
+          const publicOnly = document.getElementById("publicOnly").checked;
+          return !publicOnly || f.properties.public_feed;
+        });
+        const pts = visible.map((f) => [f.geometry.coordinates[1], f.geometry.coordinates[0]]);
         if (pts.length) map.fitBounds(pts, { padding: [40, 40] });
       })
       .catch((err) => {
@@ -146,12 +194,7 @@
         console.error(err);
       });
 
-    document.getElementById("filters").addEventListener("change", (event) => {
-      const box = event.target;
-      if (!(box instanceof HTMLInputElement)) return;
-      if (box.checked) map.addLayer(layers[box.name]);
-      else map.removeLayer(layers[box.name]);
-    });
+    document.getElementById("filters").addEventListener("change", applyFilters);
   </script>
 </body>
 </html>

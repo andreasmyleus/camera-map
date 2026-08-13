@@ -73,6 +73,7 @@
         "description": "Roof camera on Högskolan Södra looking over Västra hamnen and arriving ferries. A black box in the image covers private property.",
         "page_url": "https://www.ha.ax/om-hogskolan/webbkamera/",
         "embed_url": "https://g0.ipcamlive.com/player/player.php?alias=5dbfd1852a60c",
+        "image_url": "https://g0.ipcamlive.com/player/snapshot.php?alias=5dbfd1852a60c",
         "source": "Högskolan på Åland webcam page"
       }
     },
@@ -218,6 +219,30 @@
         "page_url": "http://home.aland.net/enas/vaderkamera.html",
         "image_url": "http://home.aland.net/enas/image.jpg",
         "source": "Enäs Kumlinge weather camera page"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.9957351,
+          60.3158403
+        ]
+      },
+      "properties": {
+        "id": "webcam-lappo-gasthamn",
+        "name": "Lappo gästhamn",
+        "name_en": "Lappo guest harbour",
+        "category": "public_webcam",
+        "public_feed": true,
+        "operator": "Lappo på Åland",
+        "municipality": "Brändö",
+        "location_precision": "exact",
+        "description": "Public JPEG from the Lappo guest-harbour camera page. Last-Modified was 2025-09-10 when checked on 2026-08-13, so the still may be stale. Point is the OSM marina node.",
+        "page_url": "https://www.lappo.ax/kamera/",
+        "image_url": "https://www.lappo.ax/cam/status.jpg",
+        "source": "lappo.ax/kamera"
       }
     },
     {
