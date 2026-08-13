@@ -30,7 +30,7 @@
 <body>
   <header>
     <h1>Var kamerorna ligger — Åland</h1>
-    <p>31 dokumenterade punkter, 13 augusti 2026. Blå/gul = publik bild. Lila = myndighet utan publik bild. Röd = OSM-övervakning i Mariehamn.</p>
+    <p>Dokumenterade punkter, 13 augusti 2026. Blå/gul = publik bild. Lila = myndighet utan publik bild. Röd = OSM-övervakning i Mariehamn.</p>
     <div class="legend">
       <span><i class="dot" style="background:#3b82f6"></i>Webbkamera</span>
       <span><i class="dot" style="background:#f59e0b"></i>Trafik/väder</span>
@@ -68,16 +68,22 @@
       "webcam-enas-kumlinge": "Enäs, Kumlinge",
       "webcam-sottunga-galejvikarna": "Sottunga",
       "webcam-steel-fm": "Steel FM",
+      "webcam-apalangen-fiskraknare": "Apalängen fiskräknare",
       "gov-road-storby": "Storby",
       "gov-road-prasto": "Prästö",
       "gov-road-langnas": "Långnäs",
       "gov-road-nafsby": "Näfsby",
       "gov-anpr-svino": "Svinö ANPR",
-      "gov-anpr-degerby": "Degerby ANPR"
+      "gov-anpr-degerby": "Degerby ANPR",
+      "mh-cctv-korrvik-mattvatt": "Korrvik mattvätt",
+      "gov-cctv-ambetshuset": "Ämbetshuset",
+      "gov-cctv-ahs": "ÅHS",
+      "mh-cctv-overnas-skola": "Övernäs skola",
+      "mh-cctv-strandnas-skola": "Strandnäs skola"
     };
 
     function inMariehamn(lon, lat) {
-      return lon > 19.918 && lon < 19.958 && lat > 0.084 + 60 && lat < 60.116;
+      return lon > 19.918 && lon < 19.958 && lat > 60.078 && lat < 60.123;
     }
 
     function addTiles(map) {

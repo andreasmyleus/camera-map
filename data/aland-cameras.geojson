@@ -6,12 +6,20 @@
   "notes": [
     "This is a snapshot of publicly documented cameras, not a complete inventory of all cameras on Åland.",
     "Public webcams and Fintraffic road cameras have viewable stills or streams. OSM CCTV and government operational cameras generally do not.",
-    "Åland government road-weather cameras: a public report states 15 sites exist; only named sites are listed here. Exact coordinates for those sites are approximate."
+    "Åland government road-weather cameras: a public report states 15 sites exist; only named sites are listed here. Exact coordinates for those sites are approximate.",
+    "Mariehamn traffic-flow cameras (6) are documented on an official 2025 mounting map; images are anonymised and deleted within 48 hours, with no public feed.",
+    "Mariehamn also publishes that municipal CCTV exists at some city facilities; only sites named in news or privacy notices are mapped."
   ],
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.618722, 60.211657] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.618722,
+          60.211657
+        ]
+      },
       "properties": {
         "id": "digitraffic-C02590",
         "name": "Fintraffic väderkamera Eckerö (Överby)",
@@ -23,9 +31,21 @@
         "location_precision": "exact",
         "description": "Official Finnish road-weather camera on road 99999. Three public stills: Överby, Eckerö and road surface (Tienpinta). Images update about every 10 minutes.",
         "views": [
-          { "id": "C0259001", "name": "Överby", "image_url": "https://weathercam.digitraffic.fi/C0259001.jpg" },
-          { "id": "C0259002", "name": "Eckerö", "image_url": "https://weathercam.digitraffic.fi/C0259002.jpg" },
-          { "id": "C0259009", "name": "Tienpinta", "image_url": "https://weathercam.digitraffic.fi/C0259009.jpg" }
+          {
+            "id": "C0259001",
+            "name": "Överby",
+            "image_url": "https://weathercam.digitraffic.fi/C0259001.jpg"
+          },
+          {
+            "id": "C0259002",
+            "name": "Eckerö",
+            "image_url": "https://weathercam.digitraffic.fi/C0259002.jpg"
+          },
+          {
+            "id": "C0259009",
+            "name": "Tienpinta",
+            "image_url": "https://weathercam.digitraffic.fi/C0259009.jpg"
+          }
         ],
         "page_url": "https://www.liikennetilanne.fi/sv/kelikamerat/Ahvenanmaa/Eckero/tie-99999/Aland_Eckero",
         "source": "Fintraffic Digitraffic weathercam API, station C02590",
@@ -34,7 +54,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.93042, 60.09530] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.93042,
+          60.0953
+        ]
+      },
       "properties": {
         "id": "webcam-ha-vastra-hamnen",
         "name": "Högskolan på Åland — Västra hamnen",
@@ -52,7 +78,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9285, 60.0964] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9285,
+          60.0964
+        ]
+      },
       "properties": {
         "id": "webcam-mariehamns-hamn",
         "name": "Mariehamns hamn — webbkamera",
@@ -70,7 +102,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.92329, 60.09912] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.92329,
+          60.09912
+        ]
+      },
       "properties": {
         "id": "webcam-ass-marina",
         "name": "ÅSS Marina — livekamera",
@@ -88,7 +126,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.94735, 60.19993] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.94735,
+          60.19993
+        ]
+      },
       "properties": {
         "id": "webcam-vatten-kalder",
         "name": "Ålands Vatten — Kalders dammlucka",
@@ -106,7 +150,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.94899, 60.14150] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.94899,
+          60.1415
+        ]
+      },
       "properties": {
         "id": "webcam-vatten-dalkarby",
         "name": "Ålands Vatten — Dalkarby vattenverk",
@@ -124,7 +174,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.95446, 59.95973] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.95446,
+          59.95973
+        ]
+      },
       "properties": {
         "id": "webcam-lilla-batskar",
         "name": "Lilla Båtskär — gruvtornet / vindkraft",
@@ -142,7 +198,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [20.77823, 60.25877] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.77823,
+          60.25877
+        ]
+      },
       "properties": {
         "id": "webcam-enas-kumlinge",
         "name": "Enäs väderkamera — Kumlinge by",
@@ -160,7 +222,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [20.68294, 60.11023] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.68294,
+          60.11023
+        ]
+      },
       "properties": {
         "id": "webcam-sottunga-galejvikarna",
         "name": "Sottunga — Galejvikarna",
@@ -177,7 +245,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.93118, 60.12863] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.93118,
+          60.12863
+        ]
+      },
       "properties": {
         "id": "webcam-steel-fm",
         "name": "Steel FM — studiokameror",
@@ -194,7 +268,36 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.55265, 60.22127] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.92184,
+          60.12048
+        ]
+      },
+      "properties": {
+        "id": "webcam-apalangen-fiskraknare",
+        "name": "Fiskräknare — Apalängens våtmark",
+        "name_en": "Fish counter camera — Apalängen wetland",
+        "category": "public_webcam",
+        "public_feed": true,
+        "operator": "Mariehamns stad / TiVA",
+        "municipality": "Mariehamn",
+        "location_precision": "approximate",
+        "description": "Underwater cameras in a TiVA FC fish counter at the outlet of Apalängen wetland (Svibyån). Public live video, clips and counts on Fiskdata (locationId 276). Seasonal: live counts can be zero outside migration. Point is the OSM park centroid for the wetland, not a surveyed mount.",
+        "page_url": "https://fiskdata.se/raknare/live/live.php?locationId=276",
+        "source": "Mariehamns stad Apalängens våtmark; Fiskdata location 276; Ålands Radio 2025-05-30"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.55265,
+          60.22127
+        ]
+      },
       "properties": {
         "id": "gov-road-storby",
         "name": "Landskapets väglagskamera — Eckerö Storby",
@@ -211,7 +314,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [20.26053, 60.21419] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.26053,
+          60.21419
+        ]
+      },
       "properties": {
         "id": "gov-road-prasto",
         "name": "Landskapets väglagskamera — Prästö",
@@ -228,7 +337,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [20.29746, 60.11619] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.29746,
+          60.11619
+        ]
+      },
       "properties": {
         "id": "gov-road-langnas",
         "name": "Landskapets väglagskamera — Långnäs",
@@ -245,7 +360,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.77174, 60.20192] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.77174,
+          60.20192
+        ]
+      },
       "properties": {
         "id": "gov-road-nafsby",
         "name": "Landskapets väglagskamera — Näfsby",
@@ -262,7 +383,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [20.26627, 60.06711] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.26627,
+          60.06711
+        ]
+      },
       "properties": {
         "id": "gov-anpr-svino",
         "name": "ANPR-pilot — Svinö färjfäste",
@@ -279,7 +406,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [20.39187, 60.03011] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.39187,
+          60.03011
+        ]
+      },
       "properties": {
         "id": "gov-anpr-degerby",
         "name": "ANPR-pilot — Degerby färjfäste",
@@ -296,7 +429,266 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9427129, 60.1021587] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9437,
+          60.10042
+        ]
+      },
+      "properties": {
+        "id": "mh-flow-torggatan-nygatan",
+        "name": "Flödesmätare — Torggatan / Nygatan",
+        "name_en": "Traffic-flow camera — Torggatan / Nygatan",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Mariehamns stad / MarshallAI",
+        "municipality": "Mariehamn",
+        "location_precision": "approximate",
+        "description": "One of six municipal traffic-flow cameras. Images are anonymised and deleted within 48 hours; no public feed. Point is street-level from the city's installation map (Torggatan, Ålandsvägen, Stora gatan).",
+        "page_url": "https://www.mariehamn.ax/organisation-och-arbete/kommunikation-och-media/behandling-personuppgifter/flodesmatare",
+        "source": "Mariehamns stad, flödesmätare, karta 2025-02-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9434,
+          60.0992
+        ]
+      },
+      "properties": {
+        "id": "mh-flow-torggatan-ekonomiegatan",
+        "name": "Flödesmätare — Torggatan / Ekonomiegatan",
+        "name_en": "Traffic-flow camera — Torggatan / Ekonomiegatan",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Mariehamns stad / MarshallAI",
+        "municipality": "Mariehamn",
+        "location_precision": "approximate",
+        "description": "Municipal traffic-flow camera. No public feed.",
+        "page_url": "https://www.mariehamn.ax/organisation-och-arbete/kommunikation-och-media/behandling-personuppgifter/flodesmatare",
+        "source": "Mariehamns stad, flödesmätare, karta 2025-02-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.94324,
+          60.09799
+        ]
+      },
+      "properties": {
+        "id": "mh-flow-torggatan-torget",
+        "name": "Flödesmätare — Torggatan vid Torget",
+        "name_en": "Traffic-flow camera — Torggatan at the square",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Mariehamns stad / MarshallAI",
+        "municipality": "Mariehamn",
+        "location_precision": "approximate",
+        "description": "Municipal traffic-flow camera at Torget. No public feed.",
+        "page_url": "https://www.mariehamn.ax/organisation-och-arbete/kommunikation-och-media/behandling-personuppgifter/flodesmatare",
+        "source": "Mariehamns stad, flödesmätare, karta 2025-02-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9392,
+          60.0988
+        ]
+      },
+      "properties": {
+        "id": "mh-flow-alandsvagen-norragatan",
+        "name": "Flödesmätare — Ålandsvägen / Norragatan",
+        "name_en": "Traffic-flow camera — Ålandsvägen / Norragatan",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Mariehamns stad / MarshallAI",
+        "municipality": "Mariehamn",
+        "location_precision": "approximate",
+        "description": "Municipal traffic-flow camera. No public feed.",
+        "page_url": "https://www.mariehamn.ax/organisation-och-arbete/kommunikation-och-media/behandling-personuppgifter/flodesmatare",
+        "source": "Mariehamns stad, flödesmätare, karta 2025-02-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.939,
+          60.0998
+        ]
+      },
+      "properties": {
+        "id": "mh-flow-alandsvagen-norr",
+        "name": "Flödesmätare — Ålandsvägen norr",
+        "name_en": "Traffic-flow camera — Ålandsvägen north",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Mariehamns stad / MarshallAI",
+        "municipality": "Mariehamn",
+        "location_precision": "approximate",
+        "description": "Municipal traffic-flow camera. No public feed.",
+        "page_url": "https://www.mariehamn.ax/organisation-och-arbete/kommunikation-och-media/behandling-personuppgifter/flodesmatare",
+        "source": "Mariehamns stad, flödesmätare, karta 2025-02-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9455,
+          60.0974
+        ]
+      },
+      "properties": {
+        "id": "mh-flow-stora-gatan-strandgatan",
+        "name": "Flödesmätare — Stora gatan / Strandgatan",
+        "name_en": "Traffic-flow camera — Stora gatan / Strandgatan",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Mariehamns stad / MarshallAI",
+        "municipality": "Mariehamn",
+        "location_precision": "approximate",
+        "description": "Municipal traffic-flow camera. No public feed.",
+        "page_url": "https://www.mariehamn.ax/organisation-och-arbete/kommunikation-och-media/behandling-personuppgifter/flodesmatare",
+        "source": "Mariehamns stad, flödesmätare, karta 2025-02-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.93354,
+          60.08058
+        ]
+      },
+      "properties": {
+        "id": "mh-cctv-korrvik-mattvatt",
+        "name": "Övervakningskamera — mattvätten Korrvik",
+        "name_en": "CCTV — Korrvik carpet wash",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Mariehamns stad",
+        "municipality": "Mariehamn",
+        "location_precision": "approximate",
+        "description": "City CCTV installed July 2026 at the carpet wash by Korrvik fishing harbour after vandalism. Signed as camera-surveilled. No public feed. Point is the bay/harbour, not a surveyed mount.",
+        "page_url": "https://www.alandstidningen.ax/nyheter/efter-upprepad-vandalism-nu-far-mattvaetten-kameror/1314419",
+        "source": "Ålandstidningen 2026-07-06; Mariehamns hamn mattvättar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.94229,
+          60.0969
+        ]
+      },
+      "properties": {
+        "id": "gov-cctv-ambetshuset",
+        "name": "Övervakningskamera — Statens ämbetshus aula",
+        "name_en": "CCTV — State Provincial Office lobby",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Statens ämbetsverk på Åland",
+        "municipality": "Mariehamn",
+        "location_precision": "exact",
+        "description": "Indoor lobby camera at Torggatan 16 B, documented in the office's camera-surveillance privacy notice. No public feed.",
+        "page_url": "https://www.ambetsverket.ax/dataskyddsbeskrivning-kameraovervakning-med-inspelning",
+        "source": "Statens ämbetsverk på Åland, dataskyddsbeskrivning"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.93497,
+          60.11558
+        ]
+      },
+      "properties": {
+        "id": "gov-cctv-ahs",
+        "name": "Kameraövervakning — ÅHS sjukhusområde",
+        "name_en": "CCTV — Åland health service hospital area",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Ålands hälso- och sjukvård",
+        "municipality": "Mariehamn",
+        "location_precision": "approximate",
+        "description": "ÅHS publishes that the hospital area has recording CCTV with signage. Camera count is not listed. Point is Doktorsvägen 1. No public feed.",
+        "page_url": "https://www.ahs.ax/om-ahs/integritetspolicy/kameraovervakning",
+        "source": "ÅHS kameraövervakning privacy page"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.93201,
+          60.10025
+        ]
+      },
+      "properties": {
+        "id": "mh-cctv-overnas-skola",
+        "name": "Kameraövervakning — Övernäs skola",
+        "name_en": "CCTV — Övernäs school",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Mariehamns stad, bildningssektorn",
+        "municipality": "Mariehamn",
+        "location_precision": "exact",
+        "description": "Public reporting (2016) that Övernäs already had outdoor cameras and would add indoor corridor cameras. Exact present-day camera count is not published. No public feed.",
+        "page_url": "https://www.nyan.ax/nyheter/oenigt-om-kameror-i-skolkorridorerna/",
+        "source": "Nya Åland, 2016-12-19; school address Västra Skolgatan 4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.94648,
+          60.11594
+        ]
+      },
+      "properties": {
+        "id": "mh-cctv-strandnas-skola",
+        "name": "Kameraövervakning — Strandnäs skola",
+        "name_en": "CCTV — Strandnäs school",
+        "category": "government_operational",
+        "public_feed": false,
+        "operator": "Mariehamns stad, bildningssektorn",
+        "municipality": "Mariehamn",
+        "location_precision": "exact",
+        "description": "Public reporting (2016) that Strandnäs would follow Övernäs with corridor cameras. Exact present-day camera count is not published. No public feed.",
+        "page_url": "https://www.nyan.ax/nyheter/oenigt-om-kameror-i-skolkorridorerna/",
+        "source": "Nya Åland, 2016-12-19; Strandnäs skola, Nabbvägen 12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9427129,
+          60.1021587
+        ]
+      },
       "properties": {
         "id": "osm-2264640442",
         "name": "Övervakningskamera — Strandgatan 25",
@@ -306,7 +698,9 @@
         "municipality": "Mariehamn",
         "location_precision": "exact",
         "osm_id": "node/2264640442",
-        "osm_tags": { "man_made": "surveillance" },
+        "osm_tags": {
+          "man_made": "surveillance"
+        },
         "nearby": "Strandgatan, Nyängen",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/node/2264640442"
@@ -314,7 +708,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9440423, 60.0964226] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9440423,
+          60.0964226
+        ]
+      },
       "properties": {
         "id": "osm-12794095227",
         "name": "Övervakningskamera — Mariehamns stadshus",
@@ -324,7 +724,11 @@
         "municipality": "Mariehamn",
         "location_precision": "exact",
         "osm_id": "node/12794095227",
-        "osm_tags": { "camera:mount": "pole", "man_made": "surveillance", "surveillance:type": "camera" },
+        "osm_tags": {
+          "camera:mount": "pole",
+          "man_made": "surveillance",
+          "surveillance:type": "camera"
+        },
         "nearby": "Torggatan 17, Kvarnberg",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/node/12794095227"
@@ -332,7 +736,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9513117, 60.1122337] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9513117,
+          60.1122337
+        ]
+      },
       "properties": {
         "id": "osm-12794101188",
         "name": "Övervakningskamera — Lemlandsvägen",
@@ -342,7 +752,10 @@
         "municipality": "Mariehamn",
         "location_precision": "exact",
         "osm_id": "node/12794101188",
-        "osm_tags": { "man_made": "surveillance", "surveillance:type": "camera" },
+        "osm_tags": {
+          "man_made": "surveillance",
+          "surveillance:type": "camera"
+        },
         "nearby": "Lemlandsvägen, Nabben",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/node/12794101188"
@@ -350,7 +763,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9440249, 60.0964272] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9440249,
+          60.0964272
+        ]
+      },
       "properties": {
         "id": "osm-12794107939",
         "name": "Övervakningskamera — Mariehamns stadshus",
@@ -360,7 +779,11 @@
         "municipality": "Mariehamn",
         "location_precision": "exact",
         "osm_id": "node/12794107939",
-        "osm_tags": { "camera:mount": "pole", "man_made": "surveillance", "surveillance:type": "camera" },
+        "osm_tags": {
+          "camera:mount": "pole",
+          "man_made": "surveillance",
+          "surveillance:type": "camera"
+        },
         "nearby": "Torggatan 17, Kvarnberg",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/node/12794107939"
@@ -368,7 +791,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9436957, 60.1004249] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9436957,
+          60.1004249
+        ]
+      },
       "properties": {
         "id": "osm-12794118752",
         "name": "Övervakningskamera — Nygatan",
@@ -378,7 +807,11 @@
         "municipality": "Mariehamn",
         "location_precision": "exact",
         "osm_id": "node/12794118752",
-        "osm_tags": { "indoor": "no", "man_made": "surveillance", "surveillance:type": "camera" },
+        "osm_tags": {
+          "indoor": "no",
+          "man_made": "surveillance",
+          "surveillance:type": "camera"
+        },
         "nearby": "Nygatan, Storängen",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/node/12794118752"
@@ -386,7 +819,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9452189, 60.0973006] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9452189,
+          60.0973006
+        ]
+      },
       "properties": {
         "id": "osm-13030456613",
         "name": "Övervakningskamera — Ålands museum",
@@ -396,7 +835,10 @@
         "municipality": "Mariehamn",
         "location_precision": "exact",
         "osm_id": "node/13030456613",
-        "osm_tags": { "man_made": "surveillance", "surveillance:type": "camera" },
+        "osm_tags": {
+          "man_made": "surveillance",
+          "surveillance:type": "camera"
+        },
         "nearby": "Storagatan, Kvarnberg",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/node/13030456613"
@@ -404,7 +846,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9462307, 60.1000859] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9462307,
+          60.1000859
+        ]
+      },
       "properties": {
         "id": "osm-13610468911",
         "name": "Övervakningskamera — Österleden",
@@ -414,7 +862,11 @@
         "municipality": "Mariehamn",
         "location_precision": "exact",
         "osm_id": "node/13610468911",
-        "osm_tags": { "man_made": "surveillance", "surveillance": "outdoor", "surveillance:type": "camera" },
+        "osm_tags": {
+          "man_made": "surveillance",
+          "surveillance": "outdoor",
+          "surveillance:type": "camera"
+        },
         "nearby": "Österleden, Storängen",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/node/13610468911"
@@ -422,7 +874,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9444831, 60.0979645] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9444831,
+          60.0979645
+        ]
+      },
       "properties": {
         "id": "osm-14047298244",
         "name": "Övervakningskamera — Självstyrelsegården",
@@ -447,7 +905,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9422302, 60.0978551] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9422302,
+          60.0978551
+        ]
+      },
       "properties": {
         "id": "osm-14047320179",
         "name": "Övervakningskamera — Torggatan 14",
@@ -457,7 +921,11 @@
         "municipality": "Mariehamn",
         "location_precision": "exact",
         "osm_id": "node/14047320179",
-        "osm_tags": { "camera:mount": "wall", "man_made": "surveillance", "surveillance:type": "camera" },
+        "osm_tags": {
+          "camera:mount": "wall",
+          "man_made": "surveillance",
+          "surveillance:type": "camera"
+        },
         "nearby": "Torggatan 14, Storängen",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/node/14047320179"
@@ -465,7 +933,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9422296, 60.0978581] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9422296,
+          60.0978581
+        ]
+      },
       "properties": {
         "id": "osm-14047355228",
         "name": "Övervakningskamera — Torggatan 14",
@@ -489,7 +963,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9422288, 60.0978613] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9422288,
+          60.0978613
+        ]
+      },
       "properties": {
         "id": "osm-14047357426",
         "name": "Övervakningskamera — Torggatan 14",
@@ -499,7 +979,11 @@
         "municipality": "Mariehamn",
         "location_precision": "exact",
         "osm_id": "node/14047357426",
-        "osm_tags": { "camera:mount": "wall", "man_made": "surveillance", "surveillance:type": "camera" },
+        "osm_tags": {
+          "camera:mount": "wall",
+          "man_made": "surveillance",
+          "surveillance:type": "camera"
+        },
         "nearby": "Torggatan 14, Storängen",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/node/14047357426"
@@ -507,7 +991,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.945526, 60.1030456] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.945526,
+          60.1030456
+        ]
+      },
       "properties": {
         "id": "osm-14049723742",
         "name": "Övervakningskamera — Österleden",
@@ -532,7 +1022,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9461059, 60.0858774] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9461059,
+          60.0858774
+        ]
+      },
       "properties": {
         "id": "osm-14055454744",
         "name": "Övervakningskamera — Baltic friidrottsarena",
@@ -556,7 +1052,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9420547, 60.1016243] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9420547,
+          60.1016243
+        ]
+      },
       "properties": {
         "id": "osm-14070538435",
         "name": "Övervakningskamera — Torggatan",
@@ -579,7 +1081,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [19.9420963, 60.1014749] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.9420963,
+          60.1014749
+        ]
+      },
       "properties": {
         "id": "osm-14070557408",
         "name": "Övervakningskamera — Torggatan",
