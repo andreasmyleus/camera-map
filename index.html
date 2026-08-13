@@ -43,6 +43,38 @@
     }
     .view-thumbs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin: 0.35rem 0; }
     .view-thumbs img { width: 100%; height: 64px; object-fit: cover; border-radius: 4px; }
+    .shot { display: block; position: relative; cursor: zoom-in; }
+    .shot::after {
+      content: "Klicka för större bild"; position: absolute; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(transparent, #000b); color: #fff; font-size: 0.7rem;
+      padding: 0.9rem 0.4rem 0.25rem; border-radius: 0 0 6px 6px; opacity: 0; transition: opacity 0.15s;
+    }
+    .shot:hover::after { opacity: 1; }
+    .view-thumbs .shot::after { content: none; }
+    .cam-note {
+      margin: 0.35rem 0; padding: 0.5rem 0.6rem; border-radius: 6px;
+      background: #eef2f7; border: 1px solid #d6dee8; color: #334; font-size: 0.82rem; line-height: 1.35;
+    }
+    .cam-note a { color: #1d4ed8; }
+
+    #lightbox {
+      position: fixed; inset: 0; z-index: 2000; background: #060a0ee8;
+      display: grid; grid-template-rows: auto 1fr auto; gap: 0.6rem; padding: 0.9rem;
+      backdrop-filter: blur(2px);
+    }
+    #lightbox[hidden] { display: none; }
+    #lightbox .lb-bar { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    #lightbox .lb-title { font-weight: 650; font-size: 0.98rem; }
+    #lightbox .lb-sub { color: var(--muted); font-size: 0.8rem; }
+    #lightbox .lb-actions { margin-left: auto; display: flex; gap: 0.4rem; }
+    #lightbox button, #lightbox .lb-link {
+      font: inherit; font-size: 0.82rem; padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer;
+      background: var(--panel); color: var(--text); border: 1px solid var(--line); text-decoration: none;
+    }
+    #lightbox button:hover, #lightbox .lb-link:hover { border-color: #46586c; }
+    #lightbox .lb-stage { display: grid; place-items: center; min-height: 0; }
+    #lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+    #lightbox .lb-foot { color: var(--muted); font-size: 0.75rem; }
     .meta { color: #445; font-size: 0.8rem; }
     .badge { display: inline-block; padding: 0.1rem 0.4rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
     .badge.yes { background: #dcfce7; color: #166534; }
@@ -59,7 +91,7 @@
   <header>
     <div>
       <h1>Camera Map — Åland</h1>
-      <p>Snapshot 2026-08-13. 13 platser har publik stillbild eller ström. Inte en komplett förteckning.</p>
+      <p>Snapshot 2026-08-13. 13 platser har publik stillbild eller ström. Klicka en markör, klicka sedan bilden för full storlek.</p>
     </div>
     <form class="filters" id="filters">
       <label><input type="checkbox" id="publicOnly" checked> Endast publik bild</label>
@@ -70,6 +102,21 @@
     </form>
   </header>
   <div id="map"></div>
+  <div id="lightbox" hidden aria-modal="true" role="dialog">
+    <div class="lb-bar">
+      <div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-sub" id="lbSub"></div>
+      </div>
+      <div class="lb-actions">
+        <button type="button" id="lbReload">Uppdatera</button>
+        <a class="lb-link" id="lbOpen" target="_blank" rel="noopener">Öppna original</a>
+        <button type="button" id="lbClose">Stäng</button>
+      </div>
+    </div>
+    <div class="lb-stage"><img id="lbImg" alt=""></div>
+    <div class="lb-foot" id="lbFoot"></div>
+  </div>
   <footer>
     Kartunderlag © OpenStreetMap. Kameradata: Fintraffic Digitraffic, OSM-bidragsgivare, operatörers webbplatser och offentliga åländska källor.
   </footer>
@@ -114,18 +161,48 @@
       return url + sep + "t=" + Date.now();
     }
 
+    function esc(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    // A plain-HTTP image cannot be embedded on an HTTPS page — browsers block it as
+    // mixed content. Opening it in a new tab is a top-level navigation and still works.
+    const PAGE_IS_HTTPS = location.protocol === "https:";
+    function blockedAsMixedContent(url) {
+      return PAGE_IS_HTTPS && /^http:\/\//i.test(url);
+    }
+
+    function shotHtml(url, title, className) {
+      if (blockedAsMixedContent(url)) {
+        return `<p class="cam-note">Kameran levererar bara över <code>http</code>, så bilden kan inte
+          visas inbäddad här. <a href="${esc(url)}" target="_blank" rel="noopener">Öppna bilden i ny flik</a>.</p>`;
+      }
+      return `<a class="shot" href="${esc(url)}" target="_blank" rel="noopener"
+        data-full="${esc(url)}" data-title="${esc(title)}"><img class="${className}"
+        src="${esc(cacheBust(url))}" alt="${esc(title)}" loading="lazy" referrerpolicy="no-referrer"></a>`;
+    }
+
     function popupHtml(props) {
       const feed = props.public_feed
         ? '<span class="badge yes">Publik bild</span>'
         : '<span class="badge no">Ingen publik bild</span>';
       const views = props.views || [];
-      const thumbs = views.length
-        ? `<div class="view-thumbs">${views.map((v) =>
-            `<a href="${v.image_url}" target="_blank" rel="noopener"><img src="${cacheBust(v.image_url)}" alt="${v.name}"></a>`
-          ).join("")}</div>`
-        : (props.image_url
-          ? `<a href="${props.image_url}" target="_blank" rel="noopener"><img class="cam-still" src="${cacheBust(props.image_url)}" alt=""></a>`
-          : "");
+      let thumbs = "";
+      if (views.length) {
+        thumbs = `<div class="view-thumbs">${views
+          .map((v) => shotHtml(v.image_url, `${props.name} — ${v.name}`, ""))
+          .join("")}</div>`;
+      } else if (props.image_url) {
+        thumbs = shotHtml(props.image_url, props.name, "cam-still");
+      } else if (props.stream_url || props.embed_url) {
+        const url = props.stream_url || props.embed_url;
+        thumbs = `<p class="cam-note">Den här kameran sänder ström, inte stillbild.
+          <a href="${esc(props.page_url || url)}" target="_blank" rel="noopener">Öppna strömmen</a>.</p>`;
+      } else if (props.public_feed && props.page_url) {
+        thumbs = `<p class="cam-note">Bilden ligger bara på operatörens sida, det finns ingen direktlänkad fil.
+          <a href="${esc(props.page_url)}" target="_blank" rel="noopener">Öppna sidan</a>.</p>`;
+      }
       const viewLinks = views
         .map((v) => `<li><a href="${v.image_url}" target="_blank" rel="noopener">${v.name}</a></li>`)
         .join("");
@@ -145,6 +222,75 @@
         <p>${links}</p>
       `;
     }
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbSub = document.getElementById("lbSub");
+    const lbFoot = document.getElementById("lbFoot");
+    const lbOpen = document.getElementById("lbOpen");
+    let lbUrl = null;
+    let lbTimer = null;
+
+    function lbLoad() {
+      if (!lbUrl) return;
+      lbFoot.textContent = "Hämtar …";
+      lbImg.src = cacheBust(lbUrl);
+    }
+
+    function openLightbox(url, title) {
+      lbUrl = url;
+      lbTitle.textContent = title;
+      lbSub.textContent = url;
+      lbOpen.href = url;
+      lightbox.hidden = false;
+      lbLoad();
+      clearInterval(lbTimer);
+      lbTimer = setInterval(lbLoad, 20000);
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      clearInterval(lbTimer);
+      lbTimer = null;
+      lbImg.removeAttribute("src");
+      lbUrl = null;
+    }
+
+    lbImg.addEventListener("load", () => {
+      lbFoot.textContent = "Hämtad " + new Date().toLocaleTimeString("sv-FI") +
+        ". Uppdateras var 20:e sekund så länge rutan är öppen.";
+    });
+    lbImg.addEventListener("error", () => {
+      lbFoot.textContent = "Bilden gick inte att hämta just nu. Prova Uppdatera, eller öppna originalet.";
+    });
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbReload").addEventListener("click", lbLoad);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
+
+    // Popup markup is a string, so the handlers are attached once the popup is in the DOM.
+    map.on("popupopen", (e) => {
+      const root = e.popup.getElement();
+      if (!root) return;
+      root.querySelectorAll("a.shot").forEach((anchor) => {
+        const img = anchor.querySelector("img");
+        anchor.addEventListener("click", (ev) => {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+          ev.preventDefault();
+          openLightbox(anchor.dataset.full, anchor.dataset.title || "");
+        });
+        if (img) {
+          img.addEventListener("error", () => {
+            const note = document.createElement("p");
+            note.className = "cam-note";
+            note.innerHTML = 'Bilden svarade inte. <a href="' + esc(anchor.dataset.full) +
+              '" target="_blank" rel="noopener">Öppna den direkt hos operatören</a>.';
+            anchor.replaceWith(note);
+          }, { once: true });
+        }
+      });
+    });
 
     const markers = [];
 

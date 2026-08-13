@@ -25,6 +25,8 @@ Så här ser flödena ut (hämtade 2026-08-13):
 | `docs/publika-bildkameror.png` | Kontaktkarta med aktuella stillbilder |
 | `docs/mariehamn-flodesmatare-karta-2025.pdf` | Officiell karta över Mariehamns sex flödesmätare |
 | `data/aland-cameras.geojson` | Snapshot 2026-08-13 |
+| `_headers` | Cache- och content-type-regler för Cloudflare Pages |
+| `wrangler.toml` | Pages-projekt, ingen build och ingen backend |
 
 Öppna kartan med en lokal server, till exempel:
 
@@ -33,6 +35,33 @@ python3 -m http.server 8080
 ```
 
 Sedan [http://localhost:8080](http://localhost:8080). `file://` fungerar inte eftersom kartan hämtar GeoJSON via `fetch`.
+
+## Klicka fram bilden
+
+Klicka en markör för popup med stillbild. Klicka bilden så öppnas den i full storlek, med knapp för att hämta om och en automatisk uppdatering var tjugonde sekund så länge rutan är öppen. Esc eller klick utanför stänger.
+
+Kameror utan direktlänkad fil visar i stället vad som faktiskt finns: ström i stället för stillbild (Mariehamns hamn), bild bara på operatörens egen sida (Steel FM, Apalängens fiskräknare), eller ingen `https` alls (Enäs i Kumlinge — se nedan). Svarar en bild inte alls byts den mot en direktlänk till operatören.
+
+## Deploy till Cloudflare Pages
+
+Sajten är helt statisk. Ingen backend, inga Pages Functions, ingen build. Allt körs i webbläsaren och all kameradata hämtas direkt från operatörerna.
+
+Via CLI från repo-roten:
+
+```bash
+npx wrangler pages deploy
+```
+
+`wrangler.toml` pekar ut projektnamn och `pages_build_output_dir = "."`, så inga flaggor behövs.
+
+Via Cloudflare-dashboarden med Git-integration: koppla repot och lämna **Build command** tomt och **Build output directory** som `/`.
+
+Två saker att känna till på ett `https`-hostat bygge:
+
+- **Enäs väderkamera i Kumlinge finns bara över `http`.** Webbläsaren blockerar den som mixed content. Kartan bäddar därför aldrig in den, utan visar en länk som öppnar bilden i ny flik — det är en top-level-navigering och fungerar. Ska bilden in i sidan krävs en proxy, alltså en backend, och det är medvetet bortvalt.
+- **Allt annat tål hotlänkning.** Samtliga övriga bildadresser är kontrollerade 2026-08-13 med främmande `Referer` och cache-busting-parameter och svarar `200`. Sidan skickar `Referrer-Policy: no-referrer` för att inte trigga hotlink-skydd hos någon operatör.
+
+Kartrutor kommer från OpenStreetMaps egna servrar och Leaflet från unpkg. Vill du slippa externa beroenden får du lägga in Leaflet i repot och skaffa en egen tile-källa.
 
 ## Resultat 2026-08-13
 
