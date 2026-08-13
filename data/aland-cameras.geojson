@@ -70,11 +70,12 @@
         "operator": "Högskolan på Åland",
         "municipality": "Mariehamn",
         "location_precision": "exact",
-        "description": "Roof camera on Högskolan Södra looking over Västra hamnen and arriving ferries. A black box in the image covers private property.",
+        "description": "Roof camera on Högskolan Södra looking over Västra hamnen and arriving ferries. A black box in the image covers private property. Windy, meteoblue, vadernu and easeweather republish this same camera under the misleading title “Port of Mariehamn” (Windy 1605769969) — it is not the port's own camera.",
         "page_url": "https://www.ha.ax/om-hogskolan/webbkamera/",
         "embed_url": "https://g0.ipcamlive.com/player/player.php?alias=5dbfd1852a60c",
         "image_url": "https://g0.ipcamlive.com/player/snapshot.php?alias=5dbfd1852a60c",
-        "source": "Högskolan på Åland webcam page"
+        "source": "Högskolan på Åland webcam page",
+        "mirror_image_url": "https://imgproxy.windy.com/_/full/plain/current/1605769969/original.jpg"
       }
     },
     {
@@ -95,7 +96,7 @@
         "operator": "Mariehamns Hamn Ab",
         "municipality": "Mariehamn",
         "location_precision": "approximate",
-        "description": "Official live stream from the Port of Mariehamn website (HLS). Separate from the Högskolan roof camera.",
+        "description": "Official live stream from the Port of Mariehamn website (HLS). Still no separate JPEG. Aggregator entries called “Port of Mariehamn” on Windy/meteoblue are the Högskolan roof camera, not this one.",
         "page_url": "https://mariehamnshamn.ax/webbkamera/",
         "stream_url": "https://mariehamnshamn.ax/stream/stream.m3u8",
         "source": "Mariehamns hamn webcam page"
@@ -250,22 +251,49 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          20.0674,
+          60.22563
+        ]
+      },
+      "properties": {
+        "id": "webcam-alands-golfklubb",
+        "name": "Ålands Golfklubb — Kastelholm",
+        "name_en": "Åland Golf Club — Kastelholm",
+        "category": "public_webcam",
+        "public_feed": true,
+        "operator": "Ålands Golfklubb",
+        "municipality": "Sund",
+        "location_precision": "approximate",
+        "description": "Camera at the clubhouse in Kastelholm looking out over the practice green and Slottsbanan. The club links the still image directly from agk.ax under “Webbkamera”; the file is hosted by webcams-skandinavien.de and was refreshing on 2026-08-13. The point is the clubhouse; the exact mount is not published.",
+        "page_url": "https://www.agk.ax/",
+        "image_url": "https://www.webcams-skandinavien.de/Archiv/Aktuell-Aland-Sund.jpg",
+        "source": "Ålands Golfklubb website (Webbkamera link) and webcams-skandinavien.de; also listed as Windy webcam 1326439675, whose copy is stale",
+        "source_url": "https://www.webcams-skandinavien.de/Aland/Cam-Sund.php"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           20.68294,
           60.11023
         ]
       },
       "properties": {
         "id": "webcam-sottunga-galejvikarna",
-        "name": "Sottunga — Galejvikarna",
-        "name_en": "Sottunga — Galejvikarna",
+        "name": "Sottunga — färjfäste och gästhamn",
+        "name_en": "Sottunga — ferry berth and guest harbour",
         "category": "public_webcam",
         "public_feed": true,
-        "operator": "Windy webcam (contributor)",
+        "operator": "Sottunga kommun",
         "municipality": "Sottunga",
-        "location_precision": "approximate",
-        "description": "Public Windy webcam titled Sottunga south-west: Galejvikarna. Live on Windy/meteoblue on 2026-08-13. Point is Sottunga guest harbour, the public south end of the island; the exact mount is not published.",
-        "page_url": "https://www.windy.com/webcams/1600236268",
-        "source": "Windy webcam 1600236268; also listed on meteoblue"
+        "location_precision": "exact",
+        "description": "Camera overlooking the Ålandstrafiken ferry berth and the guest harbour. The municipality publishes the still directly on sottunga.ax (image watermark “Sottunga_Guestharbor”); the same camera is republished on Windy as “Sottunga south-west: Galejvikarna”. Both feeds were live on 2026-08-13.",
+        "page_url": "https://www.sottunga.ax/",
+        "source": "Sottunga kommun website; mirrored as Windy webcam 1600236268",
+        "image_url": "https://www.sottunga.ax/sites/default/files/webcam/webcam.jpg",
+        "source_url": "https://www.windy.com/webcams/1600236268"
       }
     },
     {
