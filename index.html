@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera Map — publika kameror på Åland</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a222c;
+      --text: #e8eef4;
+      --muted: #9aa8b6;
+      --line: #2a3644;
+      --webcam: #3b82f6;
+      --traffic: #f59e0b;
+      --cctv: #ef4444;
+      --gov: #8b5cf6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    body { display: grid; grid-template-rows: auto 1fr; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center;
+      padding: 0.75rem 1rem; background: var(--panel); border-bottom: 1px solid var(--line);
+    }
+    header h1 { font-size: 1.05rem; margin: 0; font-weight: 650; }
+    header p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.65rem 1rem; margin-left: auto; font-size: 0.85rem; }
+    .filters label { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+    .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; display: inline-block; }
+    .dot.webcam { background: var(--webcam); }
+    .dot.traffic { background: var(--traffic); }
+    .dot.cctv { background: var(--cctv); }
+    .dot.gov { background: var(--gov); }
+    #map { width: 100%; height: 100%; }
+    .leaflet-popup-content { color: #122; min-width: 220px; }
+    .leaflet-popup-content h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    .leaflet-popup-content p { margin: 0.25rem 0; font-size: 0.9rem; }
+    .leaflet-popup-content img.cam-still {
+      width: 100%; max-height: 170px; object-fit: cover; border-radius: 6px;
+      margin: 0.35rem 0; background: #ddd;
+    }
+    .view-thumbs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin: 0.35rem 0; }
+    .view-thumbs img { width: 100%; height: 64px; object-fit: cover; border-radius: 4px; }
+    .meta { color: #445; font-size: 0.8rem; }
+    .badge { display: inline-block; padding: 0.1rem 0.4rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .badge.yes { background: #dcfce7; color: #166534; }
+    .badge.no { background: #fee2e2; color: #991b1b; }
+    footer {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 1000; pointer-events: none;
+      padding: 0.4rem 0.75rem; font-size: 0.72rem; color: #dbe7f2;
+      text-shadow: 0 1px 2px #000a;
+    }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Camera Map — Åland</h1>
+      <p>Snapshot 2026-08-13. 12 kameror har publik stillbild eller ström. Inte en komplett förteckning.</p>
+    </div>
+    <form class="filters" id="filters">
+      <label><input type="checkbox" id="publicOnly" checked> Endast publik bild</label>
+      <label><input type="checkbox" name="public_webcam" checked> <span class="dot webcam"></span> Webbkameror</label>
+      <label><input type="checkbox" name="traffic_camera" checked> <span class="dot traffic"></span> Trafik/väder</label>
+      <label><input type="checkbox" name="cctv" checked> <span class="dot cctv"></span> OSM-övervakning</label>
+      <label><input type="checkbox" name="government_operational" checked> <span class="dot gov"></span> Myndighet, ej publik bild</label>
+    </form>
+  </header>
+  <div id="map"></div>
+  <footer>
+    Kartunderlag © OpenStreetMap. Kameradata: Fintraffic Digitraffic, OSM-bidragsgivare, operatörers webbplatser och offentliga åländska källor.
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const COLORS = {
+      public_webcam: "#3b82f6",
+      traffic_camera: "#f59e0b",
+      cctv: "#ef4444",
+      government_operational: "#8b5cf6"
+    };
+    const LABELS = {
+      public_webcam: "Publik webbkamera",
+      traffic_camera: "Trafik-/väderkamera",
+      cctv: "Kartlagd övervakningskamera (OSM)",
+      government_operational: "Myndighetskamera utan publik bild"
+    };
+
+    const map = L.map("map").setView([60.12, 19.95], 10);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+
+    const layers = {};
+    Object.keys(COLORS).forEach((key) => {
+      layers[key] = L.layerGroup().addTo(map);
+    });
+
+    function markerIcon(category) {
+      return L.divIcon({
+        className: "",
+        html: `<span style="display:block;width:14px;height:14px;border-radius:50%;background:${COLORS[category]};border:2px solid #fff;box-shadow:0 0 0 1px #0003"></span>`,
+        iconSize: [14, 14],
+        iconAnchor: [7, 7]
+      });
+    }
+
+    function cacheBust(url) {
+      if (!url) return url;
+      const sep = url.includes("?") ? "&" : "?";
+      return url + sep + "t=" + Date.now();
+    }
+
+    function popupHtml(props) {
+      const feed = props.public_feed
+        ? '<span class="badge yes">Publik bild</span>'
+        : '<span class="badge no">Ingen publik bild</span>';
+      const views = props.views || [];
+      const thumbs = views.length
+        ? `<div class="view-thumbs">${views.map((v) =>
+            `<a href="${v.image_url}" target="_blank" rel="noopener"><img src="${cacheBust(v.image_url)}" alt="${v.name}"></a>`
+          ).join("")}</div>`
+        : (props.image_url
+          ? `<a href="${props.image_url}" target="_blank" rel="noopener"><img class="cam-still" src="${cacheBust(props.image_url)}" alt=""></a>`
+          : "");
+      const viewLinks = views
+        .map((v) => `<li><a href="${v.image_url}" target="_blank" rel="noopener">${v.name}</a></li>`)
+        .join("");
+      const links = [
+        props.page_url && `<a href="${props.page_url}" target="_blank" rel="noopener">Webbsida</a>`,
+        props.image_url && `<a href="${props.image_url}" target="_blank" rel="noopener">Bild</a>`,
+        props.stream_url && `<a href="${props.stream_url}" target="_blank" rel="noopener">Stream</a>`,
+        props.source_url && `<a href="${props.source_url}" target="_blank" rel="noopener">Källa</a>`
+      ].filter(Boolean).join(" · ");
+      return `
+        <h3>${props.name}</h3>
+        <p>${feed} ${LABELS[props.category] || props.category}</p>
+        ${thumbs}
+        <p class="meta">${props.operator ? props.operator + " · " : ""}${props.municipality || ""} · ${props.location_precision || ""}</p>
+        ${props.description ? `<p>${props.description}</p>` : ""}
+        ${viewLinks ? `<ul>${viewLinks}</ul>` : ""}
+        <p>${links}</p>
+      `;
+    }
+
+    const markers = [];
+
+    function applyFilters() {
+      const publicOnly = document.getElementById("publicOnly").checked;
+      const enabled = {};
+      document.querySelectorAll("#filters input[name]").forEach((box) => {
+        enabled[box.name] = box.checked;
+      });
+      markers.forEach((m) => {
+        const show = enabled[m.category] && (!publicOnly || m.public_feed);
+        const group = layers[m.category];
+        if (show) group.addLayer(m.layer);
+        else group.removeLayer(m.layer);
+      });
+    }
+
+    fetch("data/aland-cameras.geojson")
+      .then((r) => r.json())
+      .then((geojson) => {
+        L.geoJSON(geojson, {
+          pointToLayer(feature, latlng) {
+            const category = feature.properties.category;
+            return L.marker(latlng, { icon: markerIcon(category) });
+          },
+          onEachFeature(feature, layer) {
+            layer.bindPopup(popupHtml(feature.properties), { maxWidth: 320 });
+            markers.push({
+              layer,
+              category: feature.properties.category,
+              public_feed: !!feature.properties.public_feed
+            });
+            layers[feature.properties.category].addLayer(layer);
+          }
+        });
+        applyFilters();
+        const visible = geojson.features.filter((f) => {
+          const publicOnly = document.getElementById("publicOnly").checked;
+          return !publicOnly || f.properties.public_feed;
+        });
+        const pts = visible.map((f) => [f.geometry.coordinates[1], f.geometry.coordinates[0]]);
+        if (pts.length) map.fitBounds(pts, { padding: [40, 40] });
+      })
+      .catch((err) => {
+        document.querySelector("header p").textContent =
+          "Kunde inte läsa data/aland-cameras.geojson. Öppna sidan via en lokal webbserver, inte som fil.";
+        console.error(err);
+      });
+
+    document.getElementById("filters").addEventListener("change", applyFilters);
+  </script>
+</body>
+</html>
