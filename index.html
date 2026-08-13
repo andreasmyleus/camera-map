@@ -34,6 +34,7 @@
     .dot.cctv { background: var(--cctv); }
     .dot.gov { background: var(--gov); }
     #map { width: 100%; height: 100%; }
+    .stage { position: relative; min-height: 0; }
     .leaflet-popup-content { color: #122; min-width: 220px; }
     .leaflet-popup-content h3 { margin: 0 0 0.35rem; font-size: 1rem; }
     .leaflet-popup-content p { margin: 0.25rem 0; font-size: 0.9rem; }
@@ -85,23 +86,74 @@
       text-shadow: 0 1px 2px #000a;
     }
     footer a { color: inherit; }
+    .filters button {
+      font: inherit; font-size: 0.85rem; cursor: pointer;
+      background: #243040; color: var(--text); border: 1px solid var(--line);
+      border-radius: 6px; padding: 0.25rem 0.65rem;
+    }
+    .filters button:hover, .filters button[aria-expanded="true"] { border-color: #5b7390; background: #2c3b4d; }
+    #unlocatedPanel {
+      position: absolute; top: 0; right: 0; bottom: 0; z-index: 1500;
+      width: min(26rem, 100%); background: var(--panel); color: var(--text);
+      border-left: 1px solid var(--line); box-shadow: -8px 0 24px #0006;
+      display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+    }
+    #unlocatedPanel[hidden] { display: none; }
+    #unlocatedPanel header {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.9rem 1rem; border-bottom: 1px solid var(--line);
+    }
+    #unlocatedPanel h2 { margin: 0; font-size: 1rem; }
+    #unlocatedPanel .panel-lead { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.8rem; }
+    #unlocatedPanel .close-panel {
+      margin-left: auto; font: inherit; font-size: 0.82rem; cursor: pointer;
+      background: transparent; color: var(--text); border: 1px solid var(--line);
+      border-radius: 6px; padding: 0.25rem 0.6rem;
+    }
+    #unlocatedList {
+      margin: 0; padding: 0.75rem 1rem 1.25rem; overflow: auto; list-style: none;
+    }
+    #unlocatedList li {
+      padding: 0.75rem 0; border-bottom: 1px solid var(--line);
+    }
+    #unlocatedList li:last-child { border-bottom: 0; }
+    #unlocatedList h3 { margin: 0 0 0.2rem; font-size: 0.92rem; }
+    #unlocatedList .count {
+      display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.4rem;
+      border-radius: 999px; background: #2c3b4d; font-size: 0.72rem; color: #c5d2de;
+    }
+    #unlocatedList .meta { color: var(--muted); font-size: 0.78rem; }
+    #unlocatedList a { color: #93c5fd; }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>Camera Map — Åland</h1>
-      <p>Snapshot 2026-08-13. 13 platser har publik stillbild eller ström. Klicka en markör, klicka sedan bilden för full storlek.</p>
+      <p>Snapshot 2026-08-13. Kartan visar kameror med känd plats, även utan publik bild. Klicka en markör; klicka sedan bilden för full storlek.</p>
     </div>
     <form class="filters" id="filters">
-      <label><input type="checkbox" id="publicOnly" checked> Endast publik bild</label>
+      <label><input type="checkbox" id="publicOnly"> Endast publik bild</label>
       <label><input type="checkbox" name="public_webcam" checked> <span class="dot webcam"></span> Webbkameror</label>
       <label><input type="checkbox" name="traffic_camera" checked> <span class="dot traffic"></span> Trafik/väder</label>
       <label><input type="checkbox" name="cctv" checked> <span class="dot cctv"></span> OSM-övervakning</label>
       <label><input type="checkbox" name="government_operational" checked> <span class="dot gov"></span> Myndighet, ej publik bild</label>
+      <button type="button" id="unlocatedBtn" aria-expanded="false" aria-controls="unlocatedPanel">Utan känd plats</button>
     </form>
   </header>
-  <div id="map"></div>
+  <div class="stage">
+    <div id="map"></div>
+    <aside id="unlocatedPanel" hidden>
+      <header>
+        <div>
+          <h2>Utan publicerad plats</h2>
+          <p class="panel-lead">Dokumenterade i öppna källor, men utan koordinater att rita på kartan.</p>
+        </div>
+        <button type="button" class="close-panel" id="unlocatedClose">Stäng</button>
+      </header>
+      <ul id="unlocatedList"></ul>
+    </aside>
+  </div>
   <div id="lightbox" hidden aria-modal="true" role="dialog">
     <div class="lb-bar">
       <div>
@@ -341,6 +393,49 @@
       });
 
     document.getElementById("filters").addEventListener("change", applyFilters);
+
+    const unlocatedBtn = document.getElementById("unlocatedBtn");
+    const unlocatedPanel = document.getElementById("unlocatedPanel");
+    const unlocatedList = document.getElementById("unlocatedList");
+
+    function setUnlocatedOpen(open) {
+      unlocatedPanel.hidden = !open;
+      unlocatedBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    unlocatedBtn.addEventListener("click", () => {
+      setUnlocatedOpen(unlocatedPanel.hidden);
+    });
+    document.getElementById("unlocatedClose").addEventListener("click", () => setUnlocatedOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !unlocatedPanel.hidden && lightbox.hidden) setUnlocatedOpen(false);
+    });
+
+    fetch("data/aland-cameras-unlocated.json")
+      .then((r) => r.json())
+      .then((data) => {
+        const items = data.items || [];
+        const n = items.reduce((sum, item) => sum + (item.count || 1), 0);
+        unlocatedBtn.textContent = "Utan känd plats (" + n + ")";
+        unlocatedList.innerHTML = items.map((item) => {
+          const count = item.count
+            ? `<span class="count">${esc(item.count)}</span>`
+            : "";
+          const link = item.page_url
+            ? `<p><a href="${esc(item.page_url)}" target="_blank" rel="noopener">Källa</a></p>`
+            : "";
+          return `<li>
+            <h3>${esc(item.name)}${count}</h3>
+            <p class="meta">${esc([item.operator, item.municipality].filter(Boolean).join(" · "))}</p>
+            <p>${esc(item.description || "")}</p>
+            ${link}
+          </li>`;
+        }).join("");
+      })
+      .catch((err) => {
+        unlocatedBtn.textContent = "Utan känd plats";
+        console.error(err);
+      });
   </script>
 </body>
 </html>

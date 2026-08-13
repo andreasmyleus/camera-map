@@ -6,7 +6,7 @@ This repository maps **publicly documented cameras on Åland** — live webcams,
 
 ![Karta över dokumenterade kameror på Åland](docs/aland-cameras-map.png)
 
-Bara de kameror som har en publik bild:
+Bara de kameror som har en publik bild (övriga med plats syns på kartan när filtret *Endast publik bild* är av):
 
 ![Karta över kameror med publik bild](docs/publika-bildkameror-karta.png)
 
@@ -24,7 +24,8 @@ Så här ser flödena ut (hämtade 2026-08-13):
 | `docs/publika-bildkameror-karta.png` | Statisk karta, bara kameror med publik bild |
 | `docs/publika-bildkameror.png` | Kontaktkarta med aktuella stillbilder |
 | `docs/mariehamn-flodesmatare-karta-2025.pdf` | Officiell karta över Mariehamns sex flödesmätare |
-| `data/aland-cameras.geojson` | Snapshot 2026-08-13 |
+| `data/aland-cameras.geojson` | Snapshot 2026-08-13, kameror med känd plats |
+| `data/aland-cameras-unlocated.json` | Dokumenterade kameror utan publicerad plats |
 | `_headers` | Cache- och content-type-regler för Cloudflare Pages |
 | `wrangler.toml` | Pages-projekt, ingen build och ingen backend |
 | `package.json` | Bara skript. Inga beroenden, `npm run build` gör ingenting |
@@ -74,7 +75,7 @@ Det är **inte** en komplett förteckning. Polisens gatukameror, de flesta kommu
 
 ### Publika bilder (13 platser)
 
-Kartan öppnas med filtret **Endast publik bild**. Klicka en markör för att se stillbilden i popupen.
+Kartan visar **alla 45 punkter med känd plats** (13 med publik bild, 32 utan). Filtret **Endast publik bild** kan slås på. Kameror som nämns i öppna källor men saknar koordinater ligger bakom knappen **Utan känd plats**.
 
 Dessa har en stillbild eller liveström som vem som helst kan öppna:
 
@@ -131,7 +132,7 @@ Därutöver:
 - **ÅHS sjukhusområde**, Doktorsvägen 1 — kameraövervakning med skyltning, antal opublicerat.
 - **Övernäs skola** och **Strandnäs skola** — utomhus/korridor enligt offentlig rapportering 2016.
 
-Staden skriver också att kameraövervakning används i *några* verksamheter, utan att lista alla adresser. Polisen administrerar kameror på allmän plats i Mariehamn; platserna är inte offentliga.
+Staden skriver också att kameraövervakning används i *några* verksamheter, utan att lista alla adresser. Polisen administrerar kameror på allmän plats i Mariehamn; platserna är inte offentliga. De posterna, plus elva namnlösa väglagskameror och ospecificerade kommunala kameror i Geta och Finström, ligger i listan **Utan känd plats** på kartan (`data/aland-cameras-unlocated.json`).
 
 Källor: [Nya Åland väglagskameror](https://www.nyan.ax/nyheter/nya-vaglagskameror-ger-snabbare-plogning/), [halkbekämpningsrapport](https://www.regeringen.ax/sites/default/files/attachments/page/Halkbek%C3%A4mpning%20p%C3%A5%20%C3%85land%20-%20Rapport.pdf), [ANPR](https://www.regeringen.ax/infrastruktur-kommunikationer/anpr-automatisk-nummerplatsregistrering), [Kameraövervakning i staden](https://www.mariehamn.ax/organisation-och-arbete/kommunikation-och-media/behandling-personuppgifter/kameraovervakning-staden), [Korrvik](https://www.alandstidningen.ax/nyheter/efter-upprepad-vandalism-nu-far-mattvaetten-kameror/1314419), [Ämbetshuset](https://www.ambetsverket.ax/dataskyddsbeskrivning-kameraovervakning-med-inspelning), [ÅHS](https://www.ahs.ax/om-ahs/integritetspolicy/kameraovervakning).
 
