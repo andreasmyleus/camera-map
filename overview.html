@@ -14,6 +14,7 @@
     .legend { display: flex; flex-wrap: wrap; gap: 0.85rem 1.2rem; margin-top: 0.55rem; font-size: 0.88rem; }
     .dot { width: 0.85rem; height: 0.85rem; border-radius: 50%; display: inline-block; border: 2px solid #fff; vertical-align: -2px; margin-right: 0.3rem; }
     .maps { display: grid; grid-template-columns: 1.35fr 1fr; min-height: 0; }
+    body.public-only .legend .gov-only { display: none; }
     .panel { display: grid; grid-template-rows: auto 1fr; min-height: 0; border-left: 1px solid #2a3644; }
     .panel:first-child { border-left: 0; }
     .panel h2 { margin: 0; padding: 0.45rem 0.75rem; font-size: 0.9rem; background: #151c24; font-weight: 600; }
@@ -34,8 +35,8 @@
     <div class="legend">
       <span><i class="dot" style="background:#3b82f6"></i>Webbkamera</span>
       <span><i class="dot" style="background:#f59e0b"></i>Trafik/väder</span>
-      <span><i class="dot" style="background:#8b5cf6"></i>Myndighet, ej publik bild</span>
-      <span><i class="dot" style="background:#ef4444"></i>OSM-övervakning</span>
+      <span class="gov-only"><i class="dot" style="background:#8b5cf6"></i>Myndighet, ej publik bild</span>
+      <span class="gov-only"><i class="dot" style="background:#ef4444"></i>OSM-övervakning</span>
     </div>
   </header>
   <div class="maps">
@@ -68,6 +69,7 @@
       "webcam-enas-kumlinge": "Enäs, Kumlinge",
       "webcam-lappo-gasthamn": "Lappo",
       "webcam-sottunga-galejvikarna": "Sottunga",
+      "webcam-alands-golfklubb": "Ålands Golfklubb",
       "webcam-steel-fm": "Steel FM",
       "webcam-apalangen-fiskraknare": "Apalängen fiskräknare",
       "gov-road-storby": "Storby",
@@ -103,6 +105,16 @@
       });
     }
 
+    // ?only=public keeps the two panels but plots only the points that have a public image.
+    const PUBLIC_ONLY = new URLSearchParams(location.search).get("only") === "public";
+    if (PUBLIC_ONLY) {
+      document.body.classList.add("public-only");
+      document.querySelector("header h1").textContent = "Kameror med publik bild — Åland";
+      document.querySelector("header p").textContent =
+        "Platser där vem som helst kan öppna en stillbild eller ström, 13 augusti 2026.";
+      document.querySelectorAll(".panel h2")[1].textContent = "Mariehamn — närbild";
+    }
+
     const mapAll = L.map("map-all", { zoomControl: false, attributionControl: false });
     const mapMh = L.map("map-mh", { zoomControl: false, attributionControl: false });
     addTiles(mapAll);
@@ -113,7 +125,10 @@
       .then((geojson) => {
         const allPts = [];
         const mhPts = [];
-        geojson.features.forEach((feature) => {
+        const features = PUBLIC_ONLY
+          ? geojson.features.filter((f) => f.properties.public_feed)
+          : geojson.features;
+        features.forEach((feature) => {
           const [lon, lat] = feature.geometry.coordinates;
           const p = feature.properties;
           const latlng = [lat, lon];
@@ -130,7 +145,7 @@
           if (inMariehamn(lon, lat) || p.municipality === "Mariehamn") mhPts.push(latlng);
         });
         mapAll.fitBounds(allPts, { padding: [28, 28] });
-        mapMh.fitBounds(mhPts, { padding: [36, 36] });
+        if (mhPts.length) mapMh.fitBounds(mhPts, { padding: [36, 36] });
         setTimeout(() => { mapAll.invalidateSize(); mapMh.invalidateSize(); }, 200);
       });
   </script>
