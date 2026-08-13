@@ -31,12 +31,13 @@
 <body>
   <header>
     <h1>Var kamerorna ligger — Åland</h1>
-    <p>Dokumenterade punkter, 13 augusti 2026. Blå/gul = publik bild. Lila = myndighet utan publik bild. Röd = OSM-övervakning i Mariehamn.</p>
+    <p>Dokumenterade punkter, 13 augusti 2026. Blå/gul = publik bild. Lila = myndighet. Röd = OSM. Turkos = privat, utan publik bild.</p>
     <div class="legend">
       <span><i class="dot" style="background:#3b82f6"></i>Webbkamera</span>
       <span><i class="dot" style="background:#f59e0b"></i>Trafik/väder</span>
       <span class="gov-only"><i class="dot" style="background:#8b5cf6"></i>Myndighet, ej publik bild</span>
       <span class="gov-only"><i class="dot" style="background:#ef4444"></i>OSM-övervakning</span>
+      <span class="gov-only"><i class="dot" style="background:#14b8a6"></i>Privat, ej publik bild</span>
     </div>
   </header>
   <div class="maps">
@@ -56,7 +57,8 @@
       public_webcam: "#3b82f6",
       traffic_camera: "#f59e0b",
       cctv: "#ef4444",
-      government_operational: "#8b5cf6"
+      government_operational: "#8b5cf6",
+      private_cctv: "#14b8a6"
     };
     const SHORT = {
       "digitraffic-C02590": "Eckerö / Överby",
@@ -82,7 +84,10 @@
       "gov-cctv-ambetshuset": "Ämbetshuset",
       "gov-cctv-ahs": "ÅHS",
       "mh-cctv-overnas-skola": "Övernäs skola",
-      "mh-cctv-strandnas-skola": "Strandnäs skola"
+      "mh-cctv-strandnas-skola": "Strandnäs skola",
+      "private-mattssons-godby": "Mattssons",
+      "private-alandsbanken-mariehamn": "Ålandsbanken",
+      "private-alandsbanken-godby": "Ålandsbanken Godby"
     };
 
     function inMariehamn(lon, lat) {

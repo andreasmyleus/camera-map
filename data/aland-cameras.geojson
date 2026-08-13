@@ -2,13 +2,14 @@
   "type": "FeatureCollection",
   "name": "Public and publicly documented cameras on Åland",
   "generated": "2026-08-13",
-  "attribution": "Fintraffic Digitraffic (CC BY 4.0); OpenStreetMap contributors (ODbL); operator websites and Åland government public documents.",
+  "attribution": "Fintraffic Digitraffic (CC BY 4.0); OpenStreetMap contributors (ODbL); operator websites, news, privacy notices and Åland government public documents.",
   "notes": [
     "This is a snapshot of publicly documented cameras, not a complete inventory of all cameras on Åland.",
-    "Public webcams and Fintraffic road cameras have viewable stills or streams. OSM CCTV and government operational cameras generally do not.",
+    "Public webcams and Fintraffic road cameras have viewable stills or streams. OSM CCTV, government operational cameras and private CCTV generally do not.",
     "Åland government road-weather cameras: a public report states 15 sites exist; only named sites are listed here. Exact coordinates for those sites are approximate.",
     "Mariehamn traffic-flow cameras (6) are documented on an official 2025 mounting map; images are anonymised and deleted within 48 hours, with no public feed.",
-    "Mariehamn also publishes that municipal CCTV exists at some city facilities; only sites named in news or privacy notices are mapped."
+    "Mariehamn also publishes that municipal CCTV exists at some city facilities; only sites named in news or privacy notices are mapped.",
+    "Private CCTV is mapped only where a public source names the site. There is no public register of home or shop cameras on Åland. Closed feeds are not accessed."
   ],
   "features": [
     {
@@ -1159,6 +1160,82 @@
         "nearby": "Torggatan, Storängen",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/node/14070557408"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.98946,
+          60.23031
+        ]
+      },
+      "properties": {
+        "id": "private-mattssons-godby",
+        "name": "Butikskameror — Mattssons, Godby",
+        "name_en": "Shop CCTV — Mattssons, Godby",
+        "category": "private_cctv",
+        "public_feed": false,
+        "operator": "Firma Erik Mattsson / Mattssons",
+        "municipality": "Finström",
+        "location_precision": "exact",
+        "camera_count": 11,
+        "ownership": "private",
+        "description": "Indoor shop CCTV at Von Knorringsvägen 2. Nya Åland reported in 2012 that eleven cameras were installed, had paid for themselves within three months, and had caught about fifteen shoplifters. No public feed. Point is the shop's published coordinates; mount positions inside the building are not published.",
+        "page_url": "https://www.mattssons.ax/kontakt",
+        "source": "Nya Åland 2012-01-31; Mattssons contact page",
+        "source_url": "https://www.nyan.ax/nyheter/lokalt/kopman-vill-ha-kameraovervakning/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.94202,
+          60.10036
+        ]
+      },
+      "properties": {
+        "id": "private-alandsbanken-mariehamn",
+        "name": "Kontorskameror — Ålandsbanken, Nygatan",
+        "name_en": "Office CCTV — Ålandsbanken, Nygatan",
+        "category": "private_cctv",
+        "public_feed": false,
+        "operator": "Ålandsbanken Abp",
+        "municipality": "Mariehamn",
+        "location_precision": "approximate",
+        "ownership": "private",
+        "description": "Ålandsbanken's privacy policy states that offices may have CCTV for security, with signage. Headquarters is Nygatan 2. Exact camera count and mounts are not published. No public feed. Point is the OSM bank node.",
+        "page_url": "https://www.alandsbanken.ax/traffa-oss",
+        "source": "Ålandsbanken integritetspolicy (updated 2026-06-29)",
+        "source_url": "https://www.alandsbanken.ax/integritet-villkor/integritetspolicy"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.98867,
+          60.23078
+        ]
+      },
+      "properties": {
+        "id": "private-alandsbanken-godby",
+        "name": "Kontorskameror — Ålandsbanken, Godby",
+        "name_en": "Office CCTV — Ålandsbanken, Godby",
+        "category": "private_cctv",
+        "public_feed": false,
+        "operator": "Ålandsbanken Abp",
+        "municipality": "Finström",
+        "location_precision": "approximate",
+        "ownership": "private",
+        "description": "Ålandsbanken's privacy policy states that offices may have CCTV for security, with signage. The Godby office is von Knorringsvägen 1. Exact camera count and mounts are not published. No public feed. Point is the OSM bank node.",
+        "page_url": "https://www.alandsbanken.ax/traffa-oss",
+        "source": "Ålandsbanken integritetspolicy (updated 2026-06-29)",
+        "source_url": "https://www.alandsbanken.ax/integritet-villkor/integritetspolicy"
       }
     }
   ]

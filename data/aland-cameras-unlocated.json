@@ -3,7 +3,7 @@
   "name": "Documented cameras on Åland without a published location",
   "notes": [
     "These cameras are mentioned in public sources but no coordinates or street address have been published, so they are not drawn on the map.",
-    "This is not a complete inventory. Shops, private property and most harbour security cameras are not listed anywhere public."
+    "This is not a complete inventory. Most shops, private homes and harbour security cameras are not listed anywhere public. Closed feeds are not accessed."
   ],
   "items": [
     {
@@ -55,6 +55,36 @@
       "municipality": "Finström",
       "description": "Kommunens bokslut 2025 nämner övervakning med larm eller kamera vid utsatta enheter. Exakta adresser är inte publicerade. Ingen publik bild.",
       "page_url": "https://www.finstrom.ax/"
+    },
+    {
+      "id": "private-torggatan-shops",
+      "name": "Butikskameror inne på Torggatan / Nygatan",
+      "name_en": "Indoor shop cameras on Torggatan / Nygatan",
+      "count": null,
+      "operator": "Enskilda butiker",
+      "municipality": "Mariehamn",
+      "description": "Nya Åland skrev 2012 att det redan fanns kameraövervakning inne i affärerna när cityköpmännen via Ålands näringsliv bad om kameror mot Torggatan och delar av Nygatan. Inga butiksnamn publicerades, så de ritas inte som egna punkter. OSM har redan övervakningsnoder längs Torggatan. Ingen publik bild.",
+      "page_url": "https://www.nyan.ax/nyheter/lokalt/kopman-vill-ha-kameraovervakning/"
+    },
+    {
+      "id": "private-cctv-unlisted",
+      "name": "Privat och kommersiell CCTV utan offentlig förteckning",
+      "name_en": "Private and commercial CCTV with no public register",
+      "count": null,
+      "operator": "Företag och fastighetsägare",
+      "municipality": "Flera",
+      "description": "Det finns ingen offentlig lista över butiks-, bank- eller fastighetskameror på Åland. En installatör (Alandia Lås & Larmteknik) uppger att de på fem år monterat mer än 600 övervakningskameror runtom på Åland — det är marknadsföring, inte en platslista. Andra bolag säljer också CCTV. Namngivna platser (Mattssons, Ålandsbankens kontor) ligger på kartan. Ingen publik bild.",
+      "page_url": "https://llt.ax/overvakning/kamera/"
+    },
+    {
+      "id": "private-home-cameras",
+      "name": "Hemkameror på privat tomt",
+      "name_en": "Home cameras on private property",
+      "count": null,
+      "operator": "Privatpersoner",
+      "municipality": "Flera",
+      "description": "Datainspektionen på Åland beskriver att många har kamera mot den egna tomten, och att den inte får fånga granntomt eller gata. Det finns inget offentligt register. Hemkameror och stängda IP-strömmar kartläggs inte.",
+      "page_url": "https://www.alandstidningen.ax/nyheter/otillaten-kameraoevervakning-kan-ge-dryga-boeter/1339595"
     }
   ]
 }
