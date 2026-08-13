@@ -21,9 +21,9 @@ Sedan [http://localhost:8080](http://localhost:8080). `file://` fungerar inte ef
 
 ## Resultat 2026-08-13
 
-**27 punkter** efter sökning i officiella API:er, operatörers webbplatser, nyheter och OpenStreetMap.
+**31 punkter** efter sökning i officiella API:er, operatörers webbplatser, nyheter, webcam-kataloger och OpenStreetMap.
 
-### Publika bilder (6 platser)
+### Publika bilder (10 platser)
 
 Dessa har en stillbild eller liveström som vem som helst kan öppna:
 
@@ -35,6 +35,10 @@ Dessa har en stillbild eller liveström som vem som helst kan öppna:
 | ÅSS Marina | Mariehamn | Åländska Segelsällskapet | [segel.ax](https://segel.ax/https-content-meteobridge-com-cam-390eafc609cd4cd8654570a6e4cbe73a-camplus-jpg/) |
 | Kalders dammlucka | Jomala | Ålands Vatten | [vatten.ax](https://www.vatten.ax/vattentakter-och-vattenskydd/vattennivaer/webbkameror) |
 | Dalkarby vattenverk | Jomala | Ålands Vatten | [vatten.ax](https://www.vatten.ax/vattentakter-och-vattenskydd/vattennivaer/webbkameror) |
+| Lilla Båtskär, gruvtornet | Lemland | Ålcom / Leovind | [batskar.alcom.ax](https://batskar.alcom.ax/) |
+| Enäs väderkamera | Kumlinge | Enäs | [home.aland.net/enas](http://home.aland.net/enas/vaderkamera.html) |
+| Sottunga, Galejvikarna | Sottunga | Windy-bidragsgivare | [Windy](https://www.windy.com/webcams/1600236268) |
+| Steel FM studiokameror (inomhus) | Jomala | Steel FM | [WorldCam](https://worldcam.eu/webcams/europe/finland/32000-aland-islands-jomala-steel-fm-radio) |
 
 Fintraffic har **en enda** väderkamera på Åland i sitt öppna API (`C02590`). Den är den enda kameran i hela Digitraffic-setet (811 stationer) som ligger inom Ålands bounding box.
 
@@ -70,5 +74,6 @@ Det är **crowd-mapping**, inte en officiell förteckning, och täcker inte skä
 1. [Fintraffic Digitraffic weathercam API](https://tie.digitraffic.fi/api/weathercam/v1/stations) — CC BY 4.0
 2. [Liikennetilanne.fi Åland](https://www.liikennetilanne.fi/sv/kelikamerat/Ahvenanmaa)
 3. [OpenStreetMap Overpass](https://overpass-api.de/) — ODbL
-4. Operator pages linked above
+4. Operator pages linked above, plus [Ålcom Båtskär](https://batskar.alcom.ax/), [Enäs Kumlinge](http://home.aland.net/enas/vaderkamera.html), [Windy Sottunga](https://www.windy.com/webcams/1600236268)
 5. Åland government public documents linked above
+6. Webcam directories: WorldCam, SeeCam, meteoblue (Windy)

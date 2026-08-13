@@ -124,6 +124,76 @@
     },
     {
       "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [19.95446, 59.95973] },
+      "properties": {
+        "id": "webcam-lilla-batskar",
+        "name": "Lilla Båtskär — gruvtornet / vindkraft",
+        "name_en": "Lilla Båtskär — mining tower / wind turbines",
+        "category": "public_webcam",
+        "public_feed": true,
+        "operator": "Ålcom / Leovind",
+        "municipality": "Lemland",
+        "location_precision": "exact",
+        "description": "Public still from the old mining tower on Lilla Båtskär towards the wind turbines. The JPEG on the operator page was last modified 2024-09-27 when checked on 2026-08-13, so the feed may be stale.",
+        "page_url": "https://batskar.alcom.ax/",
+        "image_url": "https://batskar.alcom.ax/image.jpg",
+        "source": "Ålcom Båtskär webcam page"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [20.77823, 60.25877] },
+      "properties": {
+        "id": "webcam-enas-kumlinge",
+        "name": "Enäs väderkamera — Kumlinge by",
+        "name_en": "Enäs weather camera — Kumlinge village",
+        "category": "public_webcam",
+        "public_feed": true,
+        "operator": "Enäs, Kumlinge",
+        "municipality": "Kumlinge",
+        "location_precision": "village",
+        "description": "Amateur weather camera (Axis 221) in Kumlinge by, published with a Davis weather station and AIS. Still updates about once a minute. Point is Kumlinge village, not a surveyed mount.",
+        "page_url": "http://home.aland.net/enas/vaderkamera.html",
+        "image_url": "http://home.aland.net/enas/image.jpg",
+        "source": "Enäs Kumlinge weather camera page"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [20.68294, 60.11023] },
+      "properties": {
+        "id": "webcam-sottunga-galejvikarna",
+        "name": "Sottunga — Galejvikarna",
+        "name_en": "Sottunga — Galejvikarna",
+        "category": "public_webcam",
+        "public_feed": true,
+        "operator": "Windy webcam (contributor)",
+        "municipality": "Sottunga",
+        "location_precision": "approximate",
+        "description": "Public Windy webcam titled Sottunga south-west: Galejvikarna. Live on Windy/meteoblue on 2026-08-13. Point is Sottunga guest harbour, the public south end of the island; the exact mount is not published.",
+        "page_url": "https://www.windy.com/webcams/1600236268",
+        "source": "Windy webcam 1600236268; also listed on meteoblue"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [19.93118, 60.12863] },
+      "properties": {
+        "id": "webcam-steel-fm",
+        "name": "Steel FM — studiokameror",
+        "name_en": "Steel FM — studio cameras",
+        "category": "public_webcam",
+        "public_feed": true,
+        "operator": "Steel FM Ab",
+        "municipality": "Jomala",
+        "location_precision": "exact",
+        "description": "Indoor studio cameras at Steel FM, Blomstringevägen 12. Aggregators describe alternating studio views. The station homepage did not embed the feed on 2026-08-13; WorldCam still listed it as a public webcam.",
+        "page_url": "https://worldcam.eu/webcams/europe/finland/32000-aland-islands-jomala-steel-fm-radio",
+        "source": "WorldCam listing; OSM node for SteelFM studio"
+      }
+    },
+    {
+      "type": "Feature",
       "geometry": { "type": "Point", "coordinates": [19.55265, 60.22127] },
       "properties": {
         "id": "gov-road-storby",
