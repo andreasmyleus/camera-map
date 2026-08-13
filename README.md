@@ -69,13 +69,13 @@ Kartrutor kommer från OpenStreetMaps egna servrar och Leaflet från unpkg. Vill
 
 ## Resultat 2026-08-13
 
-**45 punkter** efter sökning i officiella API:er, operatörers webbplatser, nyheter, webcam-kataloger och OpenStreetMap.
+**48 punkter** efter sökning i officiella API:er, operatörers webbplatser, nyheter, integritetspolicyer, webcam-kataloger och OpenStreetMap.
 
-Det är **inte** en komplett förteckning. Polisens gatukameror, de flesta kommunala verksamhetskameror och elva av landskapets femton väglagskameror saknar publicerade koordinater.
+Det är **inte** en komplett förteckning. Polisens gatukameror, de flesta kommunala verksamhetskameror, elva av landskapets femton väglagskameror och nästan all privat CCTV saknar publicerade koordinater.
 
 ### Publika bilder (13 platser)
 
-Kartan visar **alla 45 punkter med känd plats** (13 med publik bild, 32 utan). Filtret **Endast publik bild** kan slås på. Kameror som nämns i öppna källor men saknar koordinater ligger bakom knappen **Utan känd plats**.
+Kartan visar **alla 48 punkter med känd plats** (13 med publik bild, 35 utan). Filtret **Endast publik bild** kan slås på. Kameror som nämns i öppna källor men saknar koordinater ligger bakom knappen **Utan känd plats**.
 
 Dessa har en stillbild eller liveström som vem som helst kan öppna:
 
@@ -132,9 +132,31 @@ Därutöver:
 - **ÅHS sjukhusområde**, Doktorsvägen 1 — kameraövervakning med skyltning, antal opublicerat.
 - **Övernäs skola** och **Strandnäs skola** — utomhus/korridor enligt offentlig rapportering 2016.
 
-Staden skriver också att kameraövervakning används i *några* verksamheter, utan att lista alla adresser. Polisen administrerar kameror på allmän plats i Mariehamn; platserna är inte offentliga. De posterna, plus elva namnlösa väglagskameror och ospecificerade kommunala kameror i Geta och Finström, ligger i listan **Utan känd plats** på kartan (`data/aland-cameras-unlocated.json`).
+Staden skriver också att kameraövervakning används i *några* verksamheter, utan att lista alla adresser. Polisen administrerar kameror på allmän plats i Mariehamn; platserna är inte offentliga. De posterna, plus elva namnlösa väglagskameror, ospecificerade kommunala kameror i Geta och Finström, samt privat CCTV utan adress, ligger i listan **Utan känd plats** på kartan (`data/aland-cameras-unlocated.json`).
 
 Källor: [Nya Åland väglagskameror](https://www.nyan.ax/nyheter/nya-vaglagskameror-ger-snabbare-plogning/), [halkbekämpningsrapport](https://www.regeringen.ax/sites/default/files/attachments/page/Halkbek%C3%A4mpning%20p%C3%A5%20%C3%85land%20-%20Rapport.pdf), [ANPR](https://www.regeringen.ax/infrastruktur-kommunikationer/anpr-automatisk-nummerplatsregistrering), [Kameraövervakning i staden](https://www.mariehamn.ax/organisation-och-arbete/kommunikation-och-media/behandling-personuppgifter/kameraovervakning-staden), [Korrvik](https://www.alandstidningen.ax/nyheter/efter-upprepad-vandalism-nu-far-mattvaetten-kameror/1314419), [Ämbetshuset](https://www.ambetsverket.ax/dataskyddsbeskrivning-kameraovervakning-med-inspelning), [ÅHS](https://www.ahs.ax/om-ahs/integritetspolicy/kameraovervakning).
+
+### Privata kameror (3 namngivna platser, ingen publik bild)
+
+Privata kameror kartläggs bara när en **öppen källa namnger platsen**. Det finns inget offentligt register över hemma- eller butikskameror på Åland. Stängda strömmar söks inte.
+
+På kartan:
+
+| Namn | Kommun | Vad som är publikt | Publik bild |
+| --- | --- | --- | --- |
+| Mattssons, Von Knorringsvägen 2 | Finström | Nya Åland 2012: **11 inomhuskameror**; butiken publicerar koordinater | Nej |
+| Ålandsbanken, Nygatan 2 | Mariehamn | Integritetspolicy: kontor *kan* ha CCTV med skyltning | Nej |
+| Ålandsbanken, von Knorringsvägen 1 | Finström | Samma policy, Godbykontoret | Nej |
+
+Ålandsbanken anger inte antal eller exakta fästen, så punkterna är kontorsbyggnaden, inte en uppmätt kamera.
+
+Bakom **Utan känd plats**:
+
+- Inomhuskameror i citybutiker längs Torggatan/Nygatan (2012, inga butiksnamn)
+- Kommersiell CCTV utan förteckning — en installatör uppger **600+** montage på fem år, utan platslista
+- Hemkameror på privat tomt — Datainspektionen beskriver att de är vanliga, men de får inte fånga gata eller granntomt och finns inte i något register
+
+Källor: [Köpmän vill ha kameraövervakning](https://www.nyan.ax/nyheter/lokalt/kopman-vill-ha-kameraovervakning/), [Ålandsbanken integritetspolicy](https://www.alandsbanken.ax/integritet-villkor/integritetspolicy), [Mattssons kontakt](https://www.mattssons.ax/kontakt), [Alandia Lås & Larmteknik](https://llt.ax/overvakning/kamera/), [Otillåten kameraövervakning](https://www.alandstidningen.ax/nyheter/otillaten-kameraoevervakning-kan-ge-dryga-boeter/1339595).
 
 ### OSM-övervakning i Mariehamn (15 noder)
 
@@ -145,8 +167,9 @@ Det är **crowd-mapping**, inte en officiell förteckning, och täcker inte skä
 ## Vad det här inte är
 
 - Inte alla kameror på Åland. Butiker, hamnskydd, privata fastigheter och de flesta kommunala/landskapskameror saknar publik lista.
+- Inte en sökning efter öppna IP-kameror, Insecam, Shodan eller andra stängda strömmar.
 - Inte en instruktion för att koppla upp sig mot stängda kameror.
-- Inte exakta fästen för landskapets väglagskameror eller för flödesmätarna — de punkterna är ungefärliga mot karta/adress.
+- Inte exakta fästen för landskapets väglagskameror, flödesmätarna eller bankkontorens CCTV — de punkterna är ungefärliga mot karta/adress.
 
 ## Källor / Sources
 
@@ -156,3 +179,4 @@ Det är **crowd-mapping**, inte en officiell förteckning, och täcker inte skä
 4. Operator pages linked above, plus [Ålands Golfklubb](https://www.agk.ax/), [Sottunga kommun](https://www.sottunga.ax/), [Ålcom Båtskär](https://batskar.alcom.ax/), [Enäs Kumlinge](http://home.aland.net/enas/vaderkamera.html), [Windy Sottunga](https://www.windy.com/webcams/1600236268), [Fiskdata Apalängen](https://fiskdata.se/raknare/live/live.php?locationId=276), [Lappo kamera](https://www.lappo.ax/kamera/)
 5. Åland government and Mariehamn public documents linked above
 6. Webcam directories: WorldCam, SeeCam, meteoblue (Windy)
+7. Private CCTV from news and privacy notices: [Nya Åland / Mattssons](https://www.nyan.ax/nyheter/lokalt/kopman-vill-ha-kameraovervakning/), [Ålandsbanken](https://www.alandsbanken.ax/integritet-villkor/integritetspolicy), [Datainspektionen via Ålandstidningen](https://www.alandstidningen.ax/nyheter/otillaten-kameraoevervakning-kan-ge-dryga-boeter/1339595)

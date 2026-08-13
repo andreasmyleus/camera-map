@@ -16,6 +16,7 @@
       --traffic: #f59e0b;
       --cctv: #ef4444;
       --gov: #8b5cf6;
+      --private: #14b8a6;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
@@ -33,6 +34,7 @@
     .dot.traffic { background: var(--traffic); }
     .dot.cctv { background: var(--cctv); }
     .dot.gov { background: var(--gov); }
+    .dot.private { background: var(--private); }
     #map { width: 100%; height: 100%; }
     .stage { position: relative; min-height: 0; }
     .leaflet-popup-content { color: #122; min-width: 220px; }
@@ -139,6 +141,7 @@
       <label><input type="checkbox" name="traffic_camera" checked> <span class="dot traffic"></span> Trafik/väder</label>
       <label><input type="checkbox" name="cctv" checked> <span class="dot cctv"></span> OSM-övervakning</label>
       <label><input type="checkbox" name="government_operational" checked> <span class="dot gov"></span> Myndighet, ej publik bild</label>
+      <label><input type="checkbox" name="private_cctv" checked> <span class="dot private"></span> Privat, ej publik bild</label>
       <button type="button" id="unlocatedBtn" aria-expanded="false" aria-controls="unlocatedPanel">Utan känd plats</button>
     </form>
   </header>
@@ -171,7 +174,7 @@
     <div class="lb-foot" id="lbFoot"></div>
   </div>
   <footer>
-    Kartunderlag © OpenStreetMap. Kameradata: Fintraffic Digitraffic, OSM-bidragsgivare, operatörers webbplatser och offentliga åländska källor.
+    Kartunderlag © OpenStreetMap. Kameradata: Fintraffic Digitraffic, OSM-bidragsgivare, operatörers webbplatser, nyheter, integritetspolicyer och offentliga åländska källor.
   </footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
@@ -179,13 +182,15 @@
       public_webcam: "#3b82f6",
       traffic_camera: "#f59e0b",
       cctv: "#ef4444",
-      government_operational: "#8b5cf6"
+      government_operational: "#8b5cf6",
+      private_cctv: "#14b8a6"
     };
     const LABELS = {
       public_webcam: "Publik webbkamera",
       traffic_camera: "Trafik-/väderkamera",
       cctv: "Kartlagd övervakningskamera (OSM)",
-      government_operational: "Myndighetskamera utan publik bild"
+      government_operational: "Myndighetskamera utan publik bild",
+      private_cctv: "Privat kamera utan publik bild"
     };
 
     const map = L.map("map").setView([60.12, 19.95], 10);
