@@ -137,6 +137,8 @@
             layers[feature.properties.category].addLayer(layer);
           }
         });
+        const pts = geojson.features.map((f) => [f.geometry.coordinates[1], f.geometry.coordinates[0]]);
+        if (pts.length) map.fitBounds(pts, { padding: [40, 40] });
       })
       .catch((err) => {
         document.querySelector("header p").textContent =
