@@ -1,0 +1,11 @@
+{
+  "name": "aland-camera-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static map of publicly documented cameras on Åland. No build step.",
+  "scripts": {
+    "build": "echo 'Static site — nothing to build. Files are served as they are.'",
+    "start": "python3 -m http.server 8080",
+    "deploy": "wrangler pages deploy"
+  }
+}

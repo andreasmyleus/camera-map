@@ -27,6 +27,7 @@ Så här ser flödena ut (hämtade 2026-08-13):
 | `data/aland-cameras.geojson` | Snapshot 2026-08-13 |
 | `_headers` | Cache- och content-type-regler för Cloudflare Pages |
 | `wrangler.toml` | Pages-projekt, ingen build och ingen backend |
+| `package.json` | Bara skript. Inga beroenden, `npm run build` gör ingenting |
 
 Öppna kartan med en lokal server, till exempel:
 
@@ -55,6 +56,8 @@ npx wrangler pages deploy
 `wrangler.toml` pekar ut projektnamn och `pages_build_output_dir = "."`, så inga flaggor behövs.
 
 Via Cloudflare-dashboarden med Git-integration: koppla repot och lämna **Build command** tomt och **Build output directory** som `/`.
+
+Har projektet redan `npm run build` inlagt som build-kommando gör det ingen skada. `package.json` finns i repot utan beroenden och med ett `build`-skript som bara skriver ut en rad och avslutar med 0. Det tomma build-kommandot är ändå det renare valet.
 
 Två saker att känna till på ett `https`-hostat bygge:
 
