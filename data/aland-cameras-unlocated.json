@@ -1,0 +1,90 @@
+{
+  "generated": "2026-08-13",
+  "name": "Documented cameras on Åland without a published location",
+  "notes": [
+    "These cameras are mentioned in public sources but no coordinates or street address have been published, so they are not drawn on the map.",
+    "This is not a complete inventory. Most shops, private homes and harbour security cameras are not listed anywhere public. Closed feeds are not accessed."
+  ],
+  "items": [
+    {
+      "id": "gov-road-unnamed",
+      "name": "Landskapets väglagskameror — 11 ospecificerade platser",
+      "name_en": "Government road-weather cameras — 11 unnamed sites",
+      "count": 11,
+      "operator": "Ålands landskapsregering",
+      "municipality": "Flera",
+      "description": "En offentlig halkbekämpningsrapport säger att det finns väglagskameror på femton ställen. Fyra är namngivna i nyheter och ligger på kartan (Storby, Prästö, Långnäs, Näfsby). De övriga elva saknar publicerade koordinater. Rapporteringen har nämnt ett mål på upp till tjugo kameror. Ingen publik bild.",
+      "page_url": "https://www.nyan.ax/nyheter/nya-vaglagskameror-ger-snabbare-plogning/"
+    },
+    {
+      "id": "police-mariehamn-street",
+      "name": "Polisens kameror på allmän plats i Mariehamn",
+      "name_en": "Police cameras on public streets in Mariehamn",
+      "count": null,
+      "operator": "Polisen",
+      "municipality": "Mariehamn",
+      "description": "Mariehamns stad har sagt att det redan finns kameror på allmänna platser i staden, men att det är polisen som administrerar dem. Antal och lägen är inte offentliga. Ingen publik bild.",
+      "page_url": "https://www.alandstidningen.ax/nyheter/staden-koeper-in-nytt-oevervakningssystem/1091979"
+    },
+    {
+      "id": "mh-municipal-unlisted",
+      "name": "Mariehamns stads kameraövervakning vid verksamheter",
+      "name_en": "Mariehamn municipal CCTV at city facilities",
+      "count": null,
+      "operator": "Mariehamns stad",
+      "municipality": "Mariehamn",
+      "description": "Staden skriver att kameraövervakning används i några verksamheter, med skyltning, utan att publicera en komplett adresslista. Namngivna platser (flödesmätare, Korrvik, Övernäs, Strandnäs) finns på kartan. Ingen publik bild.",
+      "page_url": "https://www.mariehamn.ax/organisation-och-arbete/kommunikation-och-media/behandling-personuppgifter/kameraovervakning-staden"
+    },
+    {
+      "id": "geta-municipal-unlisted",
+      "name": "Geta kommun — kamera vid utsatta enheter",
+      "name_en": "Geta municipality — cameras at vulnerable units",
+      "count": null,
+      "operator": "Geta kommun",
+      "municipality": "Geta",
+      "description": "Kommunens bokslut 2025 nämner övervakning med larm eller kamera vid utsatta enheter, och en kamera i medicinrummet inom omsorgen. Exakta adresser är inte publicerade. Ingen publik bild.",
+      "page_url": "https://www.geta.ax/"
+    },
+    {
+      "id": "finstrom-municipal-unlisted",
+      "name": "Finströms kommun — kamera vid utsatta enheter",
+      "name_en": "Finström municipality — cameras at vulnerable units",
+      "count": null,
+      "operator": "Finströms kommun",
+      "municipality": "Finström",
+      "description": "Kommunens bokslut 2025 nämner övervakning med larm eller kamera vid utsatta enheter. Exakta adresser är inte publicerade. Ingen publik bild.",
+      "page_url": "https://www.finstrom.ax/"
+    },
+    {
+      "id": "private-torggatan-shops",
+      "name": "Butikskameror inne på Torggatan / Nygatan",
+      "name_en": "Indoor shop cameras on Torggatan / Nygatan",
+      "count": null,
+      "operator": "Enskilda butiker",
+      "municipality": "Mariehamn",
+      "description": "Nya Åland skrev 2012 att det redan fanns kameraövervakning inne i affärerna när cityköpmännen via Ålands näringsliv bad om kameror mot Torggatan och delar av Nygatan. Inga butiksnamn publicerades, så de ritas inte som egna punkter. OSM har redan övervakningsnoder längs Torggatan. Ingen publik bild.",
+      "page_url": "https://www.nyan.ax/nyheter/lokalt/kopman-vill-ha-kameraovervakning/"
+    },
+    {
+      "id": "private-cctv-unlisted",
+      "name": "Privat och kommersiell CCTV utan offentlig förteckning",
+      "name_en": "Private and commercial CCTV with no public register",
+      "count": null,
+      "operator": "Företag och fastighetsägare",
+      "municipality": "Flera",
+      "description": "Det finns ingen offentlig lista över butiks-, bank- eller fastighetskameror på Åland. En installatör (Alandia Lås & Larmteknik) uppger att de på fem år monterat mer än 600 övervakningskameror runtom på Åland — det är marknadsföring, inte en platslista. Andra bolag säljer också CCTV. Namngivna platser (Mattssons, Ålandsbankens kontor) ligger på kartan. Ingen publik bild.",
+      "page_url": "https://llt.ax/overvakning/kamera/"
+    },
+    {
+      "id": "private-home-cameras",
+      "name": "Hemkameror på privat tomt",
+      "name_en": "Home cameras on private property",
+      "count": null,
+      "operator": "Privatpersoner",
+      "municipality": "Flera",
+      "description": "Datainspektionen på Åland beskriver att många har kamera mot den egna tomten, och att den inte får fånga granntomt eller gata. Det finns inget offentligt register. Hemkameror och stängda IP-strömmar kartläggs inte.",
+      "page_url": "https://www.alandstidningen.ax/nyheter/otillaten-kameraoevervakning-kan-ge-dryga-boeter/1339595"
+    }
+  ]
+}

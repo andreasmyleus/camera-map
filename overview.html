@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kameror på Åland — översikt</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0f1419; color: #e8eef4; font-family: "Segoe UI", system-ui, sans-serif; }
+    body { display: grid; grid-template-rows: auto 1fr auto; }
+    header, footer { padding: 0.7rem 1rem; background: #1a222c; }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 0.2rem 0 0; color: #9aa8b6; font-size: 0.9rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.85rem 1.2rem; margin-top: 0.55rem; font-size: 0.88rem; }
+    .dot { width: 0.85rem; height: 0.85rem; border-radius: 50%; display: inline-block; border: 2px solid #fff; vertical-align: -2px; margin-right: 0.3rem; }
+    .maps { display: grid; grid-template-columns: 1.35fr 1fr; min-height: 0; }
+    body.public-only .legend .gov-only { display: none; }
+    .panel { display: grid; grid-template-rows: auto 1fr; min-height: 0; border-left: 1px solid #2a3644; }
+    .panel:first-child { border-left: 0; }
+    .panel h2 { margin: 0; padding: 0.45rem 0.75rem; font-size: 0.9rem; background: #151c24; font-weight: 600; }
+    .map { min-height: 0; }
+    footer { font-size: 0.75rem; color: #9aa8b6; }
+    .cam-label {
+      background: #111c; color: #fff; border: 0; border-radius: 4px; padding: 1px 5px;
+      font-size: 11px; font-weight: 650; box-shadow: 0 1px 2px #0008;
+      white-space: nowrap;
+    }
+    .cam-label::before { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Var kamerorna ligger — Åland</h1>
+    <p>Dokumenterade punkter, 13 augusti 2026. Blå/gul = publik bild. Lila = myndighet. Röd = OSM. Turkos = privat, utan publik bild.</p>
+    <div class="legend">
+      <span><i class="dot" style="background:#3b82f6"></i>Webbkamera</span>
+      <span><i class="dot" style="background:#f59e0b"></i>Trafik/väder</span>
+      <span class="gov-only"><i class="dot" style="background:#8b5cf6"></i>Myndighet, ej publik bild</span>
+      <span class="gov-only"><i class="dot" style="background:#ef4444"></i>OSM-övervakning</span>
+      <span class="gov-only"><i class="dot" style="background:#14b8a6"></i>Privat, ej publik bild</span>
+    </div>
+  </header>
+  <div class="maps">
+    <section class="panel">
+      <h2>Hela Åland</h2>
+      <div id="map-all" class="map"></div>
+    </section>
+    <section class="panel">
+      <h2>Mariehamn — tät kluster</h2>
+      <div id="map-mh" class="map"></div>
+    </section>
+  </div>
+  <footer>Kartunderlag © OpenStreetMap. Inte en komplett förteckning av alla kameror.</footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const COLORS = {
+      public_webcam: "#3b82f6",
+      traffic_camera: "#f59e0b",
+      cctv: "#ef4444",
+      government_operational: "#8b5cf6",
+      private_cctv: "#14b8a6"
+    };
+    const SHORT = {
+      "digitraffic-C02590": "Eckerö / Överby",
+      "webcam-ha-vastra-hamnen": "Högskolan",
+      "webcam-mariehamns-hamn": "Hamnen",
+      "webcam-ass-marina": "ÅSS Marina",
+      "webcam-vatten-kalder": "Kalder",
+      "webcam-vatten-dalkarby": "Dalkarby",
+      "webcam-lilla-batskar": "Lilla Båtskär",
+      "webcam-enas-kumlinge": "Enäs, Kumlinge",
+      "webcam-lappo-gasthamn": "Lappo",
+      "webcam-sottunga-galejvikarna": "Sottunga",
+      "webcam-alands-golfklubb": "Ålands Golfklubb",
+      "webcam-steel-fm": "Steel FM",
+      "webcam-apalangen-fiskraknare": "Apalängen fiskräknare",
+      "gov-road-storby": "Storby",
+      "gov-road-prasto": "Prästö",
+      "gov-road-langnas": "Långnäs",
+      "gov-road-nafsby": "Näfsby",
+      "gov-anpr-svino": "Svinö ANPR",
+      "gov-anpr-degerby": "Degerby ANPR",
+      "mh-cctv-korrvik-mattvatt": "Korrvik mattvätt",
+      "gov-cctv-ambetshuset": "Ämbetshuset",
+      "gov-cctv-ahs": "ÅHS",
+      "mh-cctv-overnas-skola": "Övernäs skola",
+      "mh-cctv-strandnas-skola": "Strandnäs skola",
+      "private-mattssons-godby": "Mattssons",
+      "private-alandsbanken-mariehamn": "Ålandsbanken",
+      "private-alandsbanken-godby": "Ålandsbanken Godby"
+    };
+
+    function inMariehamn(lon, lat) {
+      return lon > 19.918 && lon < 19.958 && lat > 60.078 && lat < 60.123;
+    }
+
+    function addTiles(map) {
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(map);
+    }
+
+    function markerIcon(category) {
+      return L.divIcon({
+        className: "",
+        html: `<span style="display:block;width:16px;height:16px;border-radius:50%;background:${COLORS[category]};border:2px solid #fff;box-shadow:0 0 0 1px #0005"></span>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+    }
+
+    // ?only=public keeps the two panels but plots only the points that have a public image.
+    const PUBLIC_ONLY = new URLSearchParams(location.search).get("only") === "public";
+    if (PUBLIC_ONLY) {
+      document.body.classList.add("public-only");
+      document.querySelector("header h1").textContent = "Kameror med publik bild — Åland";
+      document.querySelector("header p").textContent =
+        "Platser där vem som helst kan öppna en stillbild eller ström, 13 augusti 2026.";
+      document.querySelectorAll(".panel h2")[1].textContent = "Mariehamn — närbild";
+    }
+
+    const mapAll = L.map("map-all", { zoomControl: false, attributionControl: false });
+    const mapMh = L.map("map-mh", { zoomControl: false, attributionControl: false });
+    addTiles(mapAll);
+    addTiles(mapMh);
+
+    fetch("data/aland-cameras.geojson")
+      .then((r) => r.json())
+      .then((geojson) => {
+        const allPts = [];
+        const mhPts = [];
+        const features = PUBLIC_ONLY
+          ? geojson.features.filter((f) => f.properties.public_feed)
+          : geojson.features;
+        features.forEach((feature) => {
+          const [lon, lat] = feature.geometry.coordinates;
+          const p = feature.properties;
+          const latlng = [lat, lon];
+          allPts.push(latlng);
+          const mkAll = L.marker(latlng, { icon: markerIcon(p.category) }).addTo(mapAll);
+          const mkMh = L.marker(latlng, { icon: markerIcon(p.category) }).addTo(mapMh);
+          const label = SHORT[p.id];
+          if (label && !inMariehamn(lon, lat)) {
+            mkAll.bindTooltip(label, { permanent: true, direction: "right", offset: [10, 0], className: "cam-label" });
+          }
+          if (label && inMariehamn(lon, lat)) {
+            mkMh.bindTooltip(label, { permanent: true, direction: "right", offset: [10, 0], className: "cam-label" });
+          }
+          if (inMariehamn(lon, lat) || p.municipality === "Mariehamn") mhPts.push(latlng);
+        });
+        mapAll.fitBounds(allPts, { padding: [28, 28] });
+        if (mhPts.length) mapMh.fitBounds(mhPts, { padding: [36, 36] });
+        setTimeout(() => { mapAll.invalidateSize(); mapMh.invalidateSize(); }, 200);
+      });
+  </script>
+</body>
+</html>

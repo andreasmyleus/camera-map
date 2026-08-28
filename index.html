@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera Map — publika kameror på Åland</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a222c;
+      --text: #e8eef4;
+      --muted: #9aa8b6;
+      --line: #2a3644;
+      --webcam: #3b82f6;
+      --traffic: #f59e0b;
+      --cctv: #ef4444;
+      --gov: #8b5cf6;
+      --private: #14b8a6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    body { display: grid; grid-template-rows: auto 1fr; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center;
+      padding: 0.75rem 1rem; background: var(--panel); border-bottom: 1px solid var(--line);
+    }
+    header h1 { font-size: 1.05rem; margin: 0; font-weight: 650; }
+    header p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.65rem 1rem; margin-left: auto; font-size: 0.85rem; }
+    .filters label { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+    .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; display: inline-block; }
+    .dot.webcam { background: var(--webcam); }
+    .dot.traffic { background: var(--traffic); }
+    .dot.cctv { background: var(--cctv); }
+    .dot.gov { background: var(--gov); }
+    .dot.private { background: var(--private); }
+    #map { width: 100%; height: 100%; }
+    .stage { position: relative; min-height: 0; }
+    .leaflet-popup-content { color: #122; min-width: 220px; }
+    .leaflet-popup-content h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    .leaflet-popup-content p { margin: 0.25rem 0; font-size: 0.9rem; }
+    .leaflet-popup-content img.cam-still {
+      width: 100%; max-height: 170px; object-fit: cover; border-radius: 6px;
+      margin: 0.35rem 0; background: #ddd;
+    }
+    .view-thumbs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin: 0.35rem 0; }
+    .view-thumbs img { width: 100%; height: 64px; object-fit: cover; border-radius: 4px; }
+    .shot { display: block; position: relative; cursor: zoom-in; }
+    .shot::after {
+      content: "Klicka för större bild"; position: absolute; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(transparent, #000b); color: #fff; font-size: 0.7rem;
+      padding: 0.9rem 0.4rem 0.25rem; border-radius: 0 0 6px 6px; opacity: 0; transition: opacity 0.15s;
+    }
+    .shot:hover::after { opacity: 1; }
+    .view-thumbs .shot::after { content: none; }
+    .cam-note {
+      margin: 0.35rem 0; padding: 0.5rem 0.6rem; border-radius: 6px;
+      background: #eef2f7; border: 1px solid #d6dee8; color: #334; font-size: 0.82rem; line-height: 1.35;
+    }
+    .cam-note a { color: #1d4ed8; }
+
+    #lightbox {
+      position: fixed; inset: 0; z-index: 2000; background: #060a0ee8;
+      display: grid; grid-template-rows: auto 1fr auto; gap: 0.6rem; padding: 0.9rem;
+      backdrop-filter: blur(2px);
+    }
+    #lightbox[hidden] { display: none; }
+    #lightbox .lb-bar { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    #lightbox .lb-title { font-weight: 650; font-size: 0.98rem; }
+    #lightbox .lb-sub { color: var(--muted); font-size: 0.8rem; }
+    #lightbox .lb-actions { margin-left: auto; display: flex; gap: 0.4rem; }
+    #lightbox button, #lightbox .lb-link {
+      font: inherit; font-size: 0.82rem; padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer;
+      background: var(--panel); color: var(--text); border: 1px solid var(--line); text-decoration: none;
+    }
+    #lightbox button:hover, #lightbox .lb-link:hover { border-color: #46586c; }
+    #lightbox .lb-stage { display: grid; place-items: center; min-height: 0; }
+    #lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+    #lightbox .lb-foot { color: var(--muted); font-size: 0.75rem; }
+    .meta { color: #445; font-size: 0.8rem; }
+    .badge { display: inline-block; padding: 0.1rem 0.4rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .badge.yes { background: #dcfce7; color: #166534; }
+    .badge.no { background: #fee2e2; color: #991b1b; }
+    footer {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 1000; pointer-events: none;
+      padding: 0.4rem 0.75rem; font-size: 0.72rem; color: #dbe7f2;
+      text-shadow: 0 1px 2px #000a;
+    }
+    footer a { color: inherit; }
+    .filters button {
+      font: inherit; font-size: 0.85rem; cursor: pointer;
+      background: #243040; color: var(--text); border: 1px solid var(--line);
+      border-radius: 6px; padding: 0.25rem 0.65rem;
+    }
+    .filters button:hover, .filters button[aria-expanded="true"] { border-color: #5b7390; background: #2c3b4d; }
+    #unlocatedPanel {
+      position: absolute; top: 0; right: 0; bottom: 0; z-index: 1500;
+      width: min(26rem, 100%); background: var(--panel); color: var(--text);
+      border-left: 1px solid var(--line); box-shadow: -8px 0 24px #0006;
+      display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+    }
+    #unlocatedPanel[hidden] { display: none; }
+    #unlocatedPanel header {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.9rem 1rem; border-bottom: 1px solid var(--line);
+    }
+    #unlocatedPanel h2 { margin: 0; font-size: 1rem; }
+    #unlocatedPanel .panel-lead { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.8rem; }
+    #unlocatedPanel .close-panel {
+      margin-left: auto; font: inherit; font-size: 0.82rem; cursor: pointer;
+      background: transparent; color: var(--text); border: 1px solid var(--line);
+      border-radius: 6px; padding: 0.25rem 0.6rem;
+    }
+    #unlocatedList {
+      margin: 0; padding: 0.75rem 1rem 1.25rem; overflow: auto; list-style: none;
+    }
+    #unlocatedList li {
+      padding: 0.75rem 0; border-bottom: 1px solid var(--line);
+    }
+    #unlocatedList li:last-child { border-bottom: 0; }
+    #unlocatedList h3 { margin: 0 0 0.2rem; font-size: 0.92rem; }
+    #unlocatedList .count {
+      display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.4rem;
+      border-radius: 999px; background: #2c3b4d; font-size: 0.72rem; color: #c5d2de;
+    }
+    #unlocatedList .meta { color: var(--muted); font-size: 0.78rem; }
+    #unlocatedList p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+    #unlocatedList a { color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Camera Map — Åland</h1>
+      <p>Snapshot 2026-08-13. Kartan visar kameror med känd plats, även utan publik bild. Klicka en markör; klicka sedan bilden för full storlek.</p>
+    </div>
+    <form class="filters" id="filters">
+      <label><input type="checkbox" id="publicOnly"> Endast publik bild</label>
+      <label><input type="checkbox" name="public_webcam" checked> <span class="dot webcam"></span> Webbkameror</label>
+      <label><input type="checkbox" name="traffic_camera" checked> <span class="dot traffic"></span> Trafik/väder</label>
+      <label><input type="checkbox" name="cctv" checked> <span class="dot cctv"></span> OSM-övervakning</label>
+      <label><input type="checkbox" name="government_operational" checked> <span class="dot gov"></span> Myndighet, ej publik bild</label>
+      <label><input type="checkbox" name="private_cctv" checked> <span class="dot private"></span> Privat, ej publik bild</label>
+      <button type="button" id="unlocatedBtn" aria-expanded="false" aria-controls="unlocatedPanel">Utan känd plats</button>
+    </form>
+  </header>
+  <div class="stage">
+    <div id="map"></div>
+    <aside id="unlocatedPanel" hidden>
+      <header>
+        <div>
+          <h2>Utan publicerad plats</h2>
+          <p class="panel-lead">Dokumenterade i öppna källor, men utan koordinater att rita på kartan.</p>
+        </div>
+        <button type="button" class="close-panel" id="unlocatedClose">Stäng</button>
+      </header>
+      <ul id="unlocatedList"></ul>
+    </aside>
+  </div>
+  <div id="lightbox" hidden aria-modal="true" role="dialog">
+    <div class="lb-bar">
+      <div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-sub" id="lbSub"></div>
+      </div>
+      <div class="lb-actions">
+        <button type="button" id="lbReload">Uppdatera</button>
+        <a class="lb-link" id="lbOpen" target="_blank" rel="noopener">Öppna original</a>
+        <button type="button" id="lbClose">Stäng</button>
+      </div>
+    </div>
+    <div class="lb-stage"><img id="lbImg" alt=""></div>
+    <div class="lb-foot" id="lbFoot"></div>
+  </div>
+  <footer>
+    Kartunderlag © OpenStreetMap. Kameradata: Fintraffic Digitraffic, OSM-bidragsgivare, operatörers webbplatser, nyheter, integritetspolicyer och offentliga åländska källor.
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const COLORS = {
+      public_webcam: "#3b82f6",
+      traffic_camera: "#f59e0b",
+      cctv: "#ef4444",
+      government_operational: "#8b5cf6",
+      private_cctv: "#14b8a6"
+    };
+    const LABELS = {
+      public_webcam: "Publik webbkamera",
+      traffic_camera: "Trafik-/väderkamera",
+      cctv: "Kartlagd övervakningskamera (OSM)",
+      government_operational: "Myndighetskamera utan publik bild",
+      private_cctv: "Privat kamera utan publik bild"
+    };
+
+    const map = L.map("map").setView([60.12, 19.95], 10);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+
+    const layers = {};
+    Object.keys(COLORS).forEach((key) => {
+      layers[key] = L.layerGroup().addTo(map);
+    });
+
+    function markerIcon(category) {
+      return L.divIcon({
+        className: "",
+        html: `<span style="display:block;width:14px;height:14px;border-radius:50%;background:${COLORS[category]};border:2px solid #fff;box-shadow:0 0 0 1px #0003"></span>`,
+        iconSize: [14, 14],
+        iconAnchor: [7, 7]
+      });
+    }
+
+    function cacheBust(url) {
+      if (!url) return url;
+      const sep = url.includes("?") ? "&" : "?";
+      return url + sep + "t=" + Date.now();
+    }
+
+    function esc(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    // A plain-HTTP image cannot be embedded on an HTTPS page — browsers block it as
+    // mixed content. Opening it in a new tab is a top-level navigation and still works.
+    const PAGE_IS_HTTPS = location.protocol === "https:";
+    function blockedAsMixedContent(url) {
+      return PAGE_IS_HTTPS && /^http:\/\//i.test(url);
+    }
+
+    function shotHtml(url, title, className) {
+      if (blockedAsMixedContent(url)) {
+        return `<p class="cam-note">Kameran levererar bara över <code>http</code>, så bilden kan inte
+          visas inbäddad här. <a href="${esc(url)}" target="_blank" rel="noopener">Öppna bilden i ny flik</a>.</p>`;
+      }
+      return `<a class="shot" href="${esc(url)}" target="_blank" rel="noopener"
+        data-full="${esc(url)}" data-title="${esc(title)}"><img class="${className}"
+        src="${esc(cacheBust(url))}" alt="${esc(title)}" loading="lazy" referrerpolicy="no-referrer"></a>`;
+    }
+
+    function popupHtml(props) {
+      const feed = props.public_feed
+        ? '<span class="badge yes">Publik bild</span>'
+        : '<span class="badge no">Ingen publik bild</span>';
+      const views = props.views || [];
+      let thumbs = "";
+      if (views.length) {
+        thumbs = `<div class="view-thumbs">${views
+          .map((v) => shotHtml(v.image_url, `${props.name} — ${v.name}`, ""))
+          .join("")}</div>`;
+      } else if (props.image_url) {
+        thumbs = shotHtml(props.image_url, props.name, "cam-still");
+      } else if (props.stream_url || props.embed_url) {
+        const url = props.stream_url || props.embed_url;
+        thumbs = `<p class="cam-note">Den här kameran sänder ström, inte stillbild.
+          <a href="${esc(props.page_url || url)}" target="_blank" rel="noopener">Öppna strömmen</a>.</p>`;
+      } else if (props.public_feed && props.page_url) {
+        thumbs = `<p class="cam-note">Bilden ligger bara på operatörens sida, det finns ingen direktlänkad fil.
+          <a href="${esc(props.page_url)}" target="_blank" rel="noopener">Öppna sidan</a>.</p>`;
+      }
+      const viewLinks = views
+        .map((v) => `<li><a href="${v.image_url}" target="_blank" rel="noopener">${v.name}</a></li>`)
+        .join("");
+      const links = [
+        props.page_url && `<a href="${props.page_url}" target="_blank" rel="noopener">Webbsida</a>`,
+        props.image_url && `<a href="${props.image_url}" target="_blank" rel="noopener">Bild</a>`,
+        props.stream_url && `<a href="${props.stream_url}" target="_blank" rel="noopener">Stream</a>`,
+        props.source_url && `<a href="${props.source_url}" target="_blank" rel="noopener">Källa</a>`
+      ].filter(Boolean).join(" · ");
+      return `
+        <h3>${props.name}</h3>
+        <p>${feed} ${LABELS[props.category] || props.category}</p>
+        ${thumbs}
+        <p class="meta">${props.operator ? props.operator + " · " : ""}${props.municipality || ""} · ${props.location_precision || ""}</p>
+        ${props.description ? `<p>${props.description}</p>` : ""}
+        ${viewLinks ? `<ul>${viewLinks}</ul>` : ""}
+        <p>${links}</p>
+      `;
+    }
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbSub = document.getElementById("lbSub");
+    const lbFoot = document.getElementById("lbFoot");
+    const lbOpen = document.getElementById("lbOpen");
+    let lbUrl = null;
+    let lbTimer = null;
+
+    function lbLoad() {
+      if (!lbUrl) return;
+      lbFoot.textContent = "Hämtar …";
+      lbImg.src = cacheBust(lbUrl);
+    }
+
+    function openLightbox(url, title) {
+      lbUrl = url;
+      lbTitle.textContent = title;
+      lbSub.textContent = url;
+      lbOpen.href = url;
+      lightbox.hidden = false;
+      lbLoad();
+      clearInterval(lbTimer);
+      lbTimer = setInterval(lbLoad, 20000);
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      clearInterval(lbTimer);
+      lbTimer = null;
+      lbImg.removeAttribute("src");
+      lbUrl = null;
+    }
+
+    lbImg.addEventListener("load", () => {
+      lbFoot.textContent = "Hämtad " + new Date().toLocaleTimeString("sv-FI") +
+        ". Uppdateras var 20:e sekund så länge rutan är öppen.";
+    });
+    lbImg.addEventListener("error", () => {
+      lbFoot.textContent = "Bilden gick inte att hämta just nu. Prova Uppdatera, eller öppna originalet.";
+    });
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbReload").addEventListener("click", lbLoad);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
+
+    // Popup markup is a string, so the handlers are attached once the popup is in the DOM.
+    map.on("popupopen", (e) => {
+      const root = e.popup.getElement();
+      if (!root) return;
+      root.querySelectorAll("a.shot").forEach((anchor) => {
+        const img = anchor.querySelector("img");
+        anchor.addEventListener("click", (ev) => {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+          ev.preventDefault();
+          openLightbox(anchor.dataset.full, anchor.dataset.title || "");
+        });
+        if (img) {
+          img.addEventListener("error", () => {
+            const note = document.createElement("p");
+            note.className = "cam-note";
+            note.innerHTML = 'Bilden svarade inte. <a href="' + esc(anchor.dataset.full) +
+              '" target="_blank" rel="noopener">Öppna den direkt hos operatören</a>.';
+            anchor.replaceWith(note);
+          }, { once: true });
+        }
+      });
+    });
+
+    const markers = [];
+
+    function applyFilters() {
+      const publicOnly = document.getElementById("publicOnly").checked;
+      const enabled = {};
+      document.querySelectorAll("#filters input[name]").forEach((box) => {
+        enabled[box.name] = box.checked;
+      });
+      markers.forEach((m) => {
+        const show = enabled[m.category] && (!publicOnly || m.public_feed);
+        const group = layers[m.category];
+        if (show) group.addLayer(m.layer);
+        else group.removeLayer(m.layer);
+      });
+    }
+
+    fetch("data/aland-cameras.geojson")
+      .then((r) => r.json())
+      .then((geojson) => {
+        L.geoJSON(geojson, {
+          pointToLayer(feature, latlng) {
+            const category = feature.properties.category;
+            return L.marker(latlng, { icon: markerIcon(category) });
+          },
+          onEachFeature(feature, layer) {
+            layer.bindPopup(popupHtml(feature.properties), { maxWidth: 320 });
+            markers.push({
+              layer,
+              category: feature.properties.category,
+              public_feed: !!feature.properties.public_feed
+            });
+            layers[feature.properties.category].addLayer(layer);
+          }
+        });
+        applyFilters();
+        const visible = geojson.features.filter((f) => {
+          const publicOnly = document.getElementById("publicOnly").checked;
+          return !publicOnly || f.properties.public_feed;
+        });
+        const pts = visible.map((f) => [f.geometry.coordinates[1], f.geometry.coordinates[0]]);
+        if (pts.length) map.fitBounds(pts, { padding: [40, 40] });
+      })
+      .catch((err) => {
+        document.querySelector("header p").textContent =
+          "Kunde inte läsa data/aland-cameras.geojson. Öppna sidan via en lokal webbserver, inte som fil.";
+        console.error(err);
+      });
+
+    document.getElementById("filters").addEventListener("change", applyFilters);
+
+    const unlocatedBtn = document.getElementById("unlocatedBtn");
+    const unlocatedPanel = document.getElementById("unlocatedPanel");
+    const unlocatedList = document.getElementById("unlocatedList");
+
+    function setUnlocatedOpen(open) {
+      unlocatedPanel.hidden = !open;
+      unlocatedBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    unlocatedBtn.addEventListener("click", () => {
+      setUnlocatedOpen(unlocatedPanel.hidden);
+    });
+    document.getElementById("unlocatedClose").addEventListener("click", () => setUnlocatedOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !unlocatedPanel.hidden && lightbox.hidden) setUnlocatedOpen(false);
+    });
+
+    fetch("data/aland-cameras-unlocated.json")
+      .then((r) => r.json())
+      .then((data) => {
+        const items = data.items || [];
+        const n = items.reduce((sum, item) => sum + (item.count || 1), 0);
+        unlocatedBtn.textContent = "Utan känd plats (" + n + ")";
+        unlocatedList.innerHTML = items.map((item) => {
+          const count = item.count
+            ? `<span class="count">${esc(item.count)}</span>`
+            : "";
+          const link = item.page_url
+            ? `<p><a href="${esc(item.page_url)}" target="_blank" rel="noopener">Källa</a></p>`
+            : "";
+          return `<li>
+            <h3>${esc(item.name)}${count}</h3>
+            <p class="meta">${esc([item.operator, item.municipality].filter(Boolean).join(" · "))}</p>
+            <p>${esc(item.description || "")}</p>
+            ${link}
+          </li>`;
+        }).join("");
+      })
+      .catch((err) => {
+        unlocatedBtn.textContent = "Utan känd plats";
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
